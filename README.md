@@ -1,13 +1,18 @@
 # True Color — лендінг
 
-Односторінковий статичний сайт для iOS-фоторедактора **True Color**: хіро, фічі, галерея скріншотів, форма «Join the beta» (email-розсилка) і Privacy Policy.
+Односторінковий статичний сайт для iOS-фоторедактора **True Color**. З 3.11.2026 у центрі кнопка App Store (застосунок вийшов, публічне тестування закрито): хіро з перемикачем образів, стрічка шарів, чотири входи як на Home, демо масок, Looks & LUTs, Academy. Без JS, без CDN, без сторонніх запитів. Стікер на всьому сайті один (бюст на плитці Pro Editor): стікери в нас акцент, не прикраса.
 
 ## Структура
 
 ```
-index.html      — лендінг (семантичний HTML + вбудований CSS, без JS і без CDN)
+index.html      — лендінг (семантичний HTML + вбудований CSS; перемикачі на radio + :has, без JS)
+assets/         — картинки сайту (webp з Assets.xcassets застосунку, іконки, og.png)
 privacy.html    — Privacy Policy (EN) → https://gettruecolor.com/privacy.html (для AppConfig.privacyPolicyURL)
-images/         — сюди класти скріншоти (поки на сторінці плейсхолдери)
+terms.html      — Terms of Service → https://gettruecolor.com/terms.html (для AppConfig.termsURL)
+support.html    — Support URL для App Store
+beta.html       — «The beta is over» (сюди ще можуть вести старі листи Buttondown)
+content/v1/     — knowledge.json + lessons.json, які тягне застосунок (НЕ ЧІПАТИ без гейтингу)
+media/          — фото уроків для застосунку (НЕ ЧІПАТИ); старі медіа лендингу тут більше не використовуються
 CNAME           — власний домен для GitHub Pages (gettruecolor.com)
 ```
 
@@ -21,6 +26,9 @@ python3 -m http.server 4173
 ```
 
 ## Email-розсилка (Buttondown)
+
+> **Архів (3.11.2026):** форму з сайту прибрано, публічного тестування більше немає. Список
+> підписників лишається в Buttondown; Privacy Policy описує його в минулому часі (лише новини).
 
 Форма на сторінці — embed-форма [Buttondown](https://buttondown.com) (double opt-in з коробки, безкоштовно до 100 підписників).
 
@@ -148,6 +156,8 @@ Namecheap DNS оновлюється зазвичай за 30 хв (буває �
 > **Альтернатива — Cloudflare Pages:** проєкт → Custom domains → Add `gettruecolor.com` → майстер сам створить DNS-записи (якщо перенести домен/NS у Cloudflare). У README лишаємо основним GitHub Pages.
 
 ## Автоматична видача TestFlight-посилання
+
+> **Архів (3.11.2026):** публічне посилання TestFlight знято; `beta.html` тепер веде в App Store.
 
 Ланцюг: людина лишає email → Buttondown шле лист-підтвердження → людина тисне лінк → **автоматично потрапляє на `beta.html`, де лежить кнопка TestFlight**.
 

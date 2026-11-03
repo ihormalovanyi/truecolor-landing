@@ -1,1015 +1,440 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>True Color — Photo Editing by Hand, for iPhone</title>
-  <meta name="description" content="A layered photo editor for iPhone: 26 editable adjustments, masks, Blend If, and your own LUTs. No AI choosing for you. Free during the beta, iOS 26+.">
-  <meta name="theme-color" content="#0974FF">
-  <link rel="icon" href="media/icon-32.png" sizes="32x32">
-  <link rel="icon" href="media/icon-512.png" sizes="512x512">
-  <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
-  <link rel="canonical" href="https://gettruecolor.com/">
-  <meta property="og:title" content="True Color — Photo Editing by Hand, for iPhone">
-  <meta property="og:description" content="A layered photo editor for iPhone: 26 editable adjustments, masks, Blend If, and your own LUTs. No AI choosing for you. Free during the beta.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://gettruecolor.com/">
-  <meta property="og:image" content="https://gettruecolor.com/media/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="True Color — make the photo look the way it felt">
-  <meta property="og:site_name" content="True Color">
-  <meta name="twitter:card" content="summary_large_image">
-  <style>
-    :root {
-      --blue: #0974FF;
-      --blue-press: #0765DB;
-      --bg: #FFFFFF;
-      --surface: #F0F3F7;
-      --success: #00C74C;
-      --text: #0E1726;
-      --muted: #5B6675;
-      --line: #E3E9F1;
-      --r-s: 8px;
-      --r-m: 16px;
-      --r-l: 24px;
-      --shadow-soft: 0 10px 30px rgba(14, 23, 38, 0.07);
-      --shadow-deep: 0 24px 60px rgba(14, 23, 38, 0.12);
-      --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='0.055'/></feComponentTransfer></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    /* `clip` (not `hidden`) — it stops sideways overflow without turning the
-       root into a scroll container, so the sticky header keeps working. */
-    html { scroll-behavior: smooth; overflow-x: clip; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-    .skip {
-      position: absolute; left: -9999px; top: 0;
-      background: var(--blue); color: #fff; padding: 10px 16px; border-radius: var(--r-s);
-    }
-    .skip:focus { left: 12px; top: 12px; z-index: 10; }
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; overflow: hidden;
-      clip: rect(0 0 0 0); white-space: nowrap;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>True Color: Layer Photo Editor for iPhone</title>
+<meta name="description" content="Desktop-grade color in your pocket. A layer photo editor for iPhone: Curves, masks, Looks and your own LUTs, with every step still editable. Free on the App Store.">
+<meta name="apple-itunes-app" content="app-id=6792055821">
+<meta name="theme-color" content="#F0F3F7">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://gettruecolor.com/">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="True Color">
+<meta property="og:title" content="True Color: desktop-grade color in your pocket">
+<meta property="og:description" content="A layer photo editor for iPhone. Curves, masks, Looks and your own LUTs. Free on the App Store.">
+<meta property="og:url" content="https://gettruecolor.com/">
+<meta property="og:image" content="https://gettruecolor.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#F0F3F7;            /* DS surface, lightGrey */
+  --card:#FFFFFF;
+  --ink:#000000;
+  --ink-2:rgba(0,0,0,.56);
+  --line:rgba(0,0,0,.08);
+  --accent:#0974FF;        /* DS cobaltblue */
+  --accent-text:#0869E7;
+  --night:#0B0B10;         /* the icon's black */
+  --paint:linear-gradient(92deg,#0974FF 0%,#6A5CFF 32%,#E0218A 64%,#E8590C 100%);
+  --radius-l:28px;
+  --radius-m:18px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --gutter:max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(20px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+main{overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter-r)}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:12px;z-index:20;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
 
-    /* ---------- Header ---------- */
-    header.site {
-      position: sticky; top: 0; z-index: 5;
-      background: rgba(255, 255, 255, 0.86);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-    .site-row {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 60px;
-    }
-    .wordmark {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 17px; font-weight: 700; letter-spacing: -0.01em;
-      color: var(--text); text-decoration: none;
-    }
-    .wordmark .dot {
-      width: 26px; height: 26px; border-radius: 8px;
-      box-shadow: 0 3px 8px rgba(14, 23, 38, 0.22);
-      flex: none; display: block;
-    }
-    nav.site-nav { display: none; gap: 24px; }
-    nav.site-nav a { color: var(--muted); text-decoration: none; font-size: 15px; transition: color 0.15s ease; }
-    nav.site-nav a:hover { color: var(--text); }
-    @media (min-width: 720px) { nav.site-nav { display: flex; } }
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top,0px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  -webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
+.brand img{width:32px;height:32px;border-radius:8px}
+.get{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;text-decoration:none;
+  font-size:15px;font-weight:600;padding:9px 16px;border-radius:999px;transition:transform .2s var(--ease),background .2s}
+.get:hover{background:var(--accent)}
+.get:active{transform:scale(.97)}
 
-    .btn {
-      display: inline-block;
-      background: linear-gradient(180deg, #2E8BFF, var(--blue));
-      color: #fff;
-      font-size: 17px; font-weight: 600;
-      padding: 13px 24px; border-radius: 14px;
-      text-decoration: none; border: 0; cursor: pointer;
-      box-shadow: 0 8px 22px rgba(9, 116, 255, 0.32);
-      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
-    }
-    .btn:hover { filter: brightness(1.06); box-shadow: 0 10px 26px rgba(9, 116, 255, 0.4); }
-    .btn:active { transform: translateY(1px); box-shadow: 0 5px 14px rgba(9, 116, 255, 0.3); }
-    .btn.small { font-size: 15px; padding: 8px 16px; border-radius: 10px; box-shadow: 0 5px 14px rgba(9, 116, 255, 0.25); }
+/* ---------- type ---------- */
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0}
+.eyebrow.blue{color:var(--accent-text)}
+h1,h2,h3{margin:0;text-wrap:balance;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif}
+h1{font-size:clamp(46px,9.2vw,108px);line-height:.96;letter-spacing:-.045em;font-weight:700}
+h2{font-size:clamp(34px,5.4vw,64px);line-height:1;letter-spacing:-.04em;font-weight:700}
+h3{font-size:clamp(24px,2.6vw,30px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
+.paint{background:var(--paint);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:paint 9s ease-in-out infinite alternate}
+@keyframes paint{to{background-position:100% 0}}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.45;color:var(--ink-2);max-width:34em;margin:0 auto;text-wrap:pretty}
 
-    /* ---------- Hero ---------- */
-    .hero { padding: 76px 0 56px; overflow: hidden; position: relative; }
-    .hero::before {
-      content: ""; position: absolute; inset: -40% -20% 40% 30%;
-      background: radial-gradient(50% 50% at 60% 40%, rgba(9, 116, 255, 0.07), rgba(9, 116, 255, 0));
-      pointer-events: none;
-    }
-    .hero-grid { display: grid; gap: 48px; align-items: center; position: relative; }
-    @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; } }
-    .hero h1 {
-      font-size: clamp(38px, 7.5vw, 64px);
-      line-height: 1.04; letter-spacing: -0.028em; font-weight: 700;
-    }
-    .hero h1 .accent { color: var(--blue); }
-    .hero .lede {
-      margin-top: 22px; font-size: clamp(17px, 2.2vw, 20px);
-      color: var(--muted); max-width: 32em;
-    }
-    .hero-cta { margin-top: 30px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .hero-cta .ghost { color: var(--blue); text-decoration: none; font-size: 17px; font-weight: 500; }
-    .hero-cta .ghost:hover { text-decoration: underline; }
-    .pills { margin-top: 30px; display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill {
-      font-size: 13px; font-weight: 500; color: var(--muted);
-      background: var(--surface); border-radius: 999px; padding: 6px 12px;
-    }
-    .pill strong { color: var(--text); font-weight: 600; }
+/* ---------- store badge ---------- */
+.store{display:inline-flex;align-items:center;gap:14px;text-decoration:none;background:var(--accent);color:#fff;
+  padding:10px 26px 10px 10px;border-radius:22px;text-align:left;
+  box-shadow:0 18px 36px -16px rgba(9,116,255,.7),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .2s}
+.store img{width:52px;height:52px;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.store b{display:block;font-size:21px;line-height:1.1;letter-spacing:-.02em}
+.store small{display:block;font-size:13px;font-weight:600;opacity:.8;letter-spacing:.01em}
+.store:hover{transform:translateY(-2px);box-shadow:0 24px 44px -16px rgba(9,116,255,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.store:active{transform:scale(.97)}
+.store.light{background:#fff;color:var(--ink);box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+.store.light img{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.fine{font-size:14px;color:var(--ink-2);margin:0}
 
-    /* Decorative phone mock */
-    .phone {
-      width: min(300px, 78vw); margin: 0 auto;
-      background: #FAFBFD;
-      border: 1px solid var(--line);
-      border-radius: 44px;
-      box-shadow: var(--shadow-deep), 0 2px 0 rgba(255, 255, 255, 0.9) inset;
-      padding: 12px;
-      transform: rotate(1.4deg);
-    }
-    /* Matches the recording exactly (720x1564), so nothing gets cropped. */
-    .screen {
-      aspect-ratio: 720 / 1564;
-      border-radius: 34px; overflow: hidden;
-      background: var(--surface);
-    }
-    .screen .hero-video, .screen .hero-poster {
-      width: 100%; height: 100%; object-fit: contain; display: block;
-    }
-    .screen .hero-poster { display: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .screen .hero-video { display: none; }
-      .screen .hero-poster { display: block; }
-    }
+/* ---------- hero ---------- */
+.hero{text-align:center;padding-top:clamp(40px,8vw,96px)}
+.hero .stack{display:flex;flex-direction:column;align-items:center;gap:22px}
+.hero .cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:6px}
+.rise{animation:rise .9s var(--ease) both}
+.rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}.rise.d4{animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-    /* ---------- Sections ---------- */
-    section { padding: 64px 0; }
-    @media (min-width: 880px) { section { padding: 84px 0; } }
-    .kicker {
-      font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--blue);
-    }
-    h2 {
-      font-size: clamp(28px, 4.6vw, 40px);
-      letter-spacing: -0.022em; line-height: 1.12; margin-top: 8px;
-    }
-    .section-lede { margin-top: 14px; color: var(--muted); font-size: 17px; max-width: 42em; }
+.stage{position:relative;margin:clamp(48px,7vw,80px) auto 0;width:min(420px,82vw);padding-bottom:8px}
+.print{margin:0;background:#fff;padding:12px 12px 14px;border-radius:6px;
+  box-shadow:0 1px 0 rgba(0,0,0,.04),0 30px 60px -24px rgba(16,24,40,.45),0 12px 24px -12px rgba(16,24,40,.18)}
+.frame{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:2px;background:#dfe4ea}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.frame img:first-child{opacity:1}
+.stage .print{transform:rotate(-2.2deg)}
 
-    /* ---------- Before / After ---------- */
-    .ba-section { padding-top: 12px; }
-    .ba {
-      --pos: 50%;
-      margin-top: 36px; position: relative;
-      aspect-ratio: 16 / 10; border-radius: var(--r-l); overflow: hidden;
-      box-shadow: var(--shadow-deep);
-      touch-action: none;
-    }
-    @media (max-width: 560px) { .ba { aspect-ratio: 4 / 5; } }
-    .ba-img { position: absolute; inset: 0; display: block; }
-    .ba-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    /* Left = the frame straight off the phone, untouched. */
-    /* Right = a grade: deeper sky, warmer stone, more bite in the midtones. */
-    .ba-img.after { filter: contrast(1.22) saturate(1.45) brightness(0.98); }
-    .ba-img.after::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background:
-        linear-gradient(180deg, rgba(24, 58, 150, 0.42) 0%, rgba(24, 58, 150, 0.10) 42%, rgba(0, 0, 0, 0) 58%),
-        linear-gradient(0deg, rgba(255, 150, 40, 0.20) 0%, rgba(255, 170, 60, 0.14) 30%, rgba(0, 0, 0, 0) 62%);
-      mix-blend-mode: soft-light;
-    }
-    .ba-img.after { clip-path: inset(0 0 0 var(--pos)); }
-    .ba-tag {
-      position: absolute; top: 14px; z-index: 2;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-      color: #fff; background: rgba(14, 23, 38, 0.45);
-      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-      padding: 5px 10px; border-radius: 999px;
-    }
-    .ba-tag.before { left: 14px; }
-    .ba-tag.after { right: 14px; }
-    .ba-handle {
-      position: absolute; top: 0; bottom: 0; left: var(--pos); z-index: 2;
-      width: 2px; margin-left: -1px; background: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
-      pointer-events: none;
-    }
-    .ba-handle::after {
-      content: "◂ ▸"; position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 44px; height: 44px; border-radius: 50%;
-      background: #fff; color: var(--blue);
-      font-size: 13px; letter-spacing: -1px;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 18px rgba(14, 23, 38, 0.3);
-    }
-    .ba-range {
-      position: absolute; inset: 0; z-index: 3;
-      width: 100%; height: 100%;
-      opacity: 0; cursor: ew-resize;
-      -webkit-appearance: none; appearance: none;
-    }
-    .ba-caption { margin-top: 14px; font-size: 13px; color: var(--muted); text-align: center; }
+.st{position:absolute;pointer-events:none;user-select:none;filter:drop-shadow(0 14px 18px rgba(16,24,40,.18))}
 
-    /* ---------- Playground (mini editor) ---------- */
-    .play-grid { margin-top: 36px; display: grid; gap: 24px; align-items: stretch; }
-    @media (min-width: 820px) { .play-grid { grid-template-columns: 0.82fr 1.18fr; } }
-    .play-photo {
-      border-radius: var(--r-l); overflow: hidden; position: relative;
-      aspect-ratio: 4 / 5; box-shadow: var(--shadow-deep);
-      min-height: 320px;
-    }
-    /* Portrait on every viewport: matches the source 3:4, so nothing is cropped. */
-    @media (min-width: 820px) {
-      .play-photo { aspect-ratio: 3 / 4; }
-      .play-panel { align-self: center; }
-    }
-    .play-photo picture { position: absolute; inset: 0; display: block; }
-    .play-photo img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      object-position: center;
-      transition: filter 0.08s linear;
-    }
-    .play-panel {
-      background: #fff; border: 1px solid var(--line); border-radius: 20px;
-      padding: 20px; display: flex; flex-direction: column; gap: 12px;
-      box-shadow: var(--shadow-soft);
-    }
-    .play-layer {
-      background: var(--surface); border-radius: 14px; padding: 12px 14px;
-    }
-    .play-layer.off { opacity: 0.55; }
-    .play-layer-top { display: flex; align-items: center; gap: 10px; }
-    .play-thumb { width: 22px; height: 22px; border-radius: 7px; flex: none; }
-    .play-name { font-size: 14px; font-weight: 600; }
-    .play-val { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .play-eye {
-      width: 26px; height: 26px; border-radius: 50%; border: 0; cursor: pointer;
-      background: #fff; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 1px 4px rgba(14, 23, 38, 0.12); flex: none;
-    }
-    .play-eye .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--success); transition: background 0.15s ease; }
-    .play-layer.off .play-eye .dot { background: var(--line); }
-    .play-slider {
-      -webkit-appearance: none; appearance: none;
-      width: 100%; height: 4px; border-radius: 999px;
-      background: var(--line); outline: none; margin-top: 12px;
-      cursor: pointer;
-    }
-    .play-slider::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none;
-      width: 24px; height: 24px; border-radius: 50%;
-      background: #fff; border: 0.5px solid rgba(14, 23, 38, 0.08);
-      box-shadow: 0 3px 8px rgba(14, 23, 38, 0.25);
-      cursor: grab;
-    }
-    .play-slider::-moz-range-thumb {
-      width: 24px; height: 24px; border-radius: 50%;
-      background: #fff; border: 0.5px solid rgba(14, 23, 38, 0.08);
-      box-shadow: 0 3px 8px rgba(14, 23, 38, 0.25);
-      cursor: grab;
-    }
-    .play-looks { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-    .play-looks-label { font-size: 13px; font-weight: 600; color: var(--muted); }
-    .look-chip {
-      font-size: 13px; font-weight: 500; cursor: pointer;
-      background: var(--surface); border: 1px solid transparent;
-      border-radius: 999px; padding: 6px 12px; color: var(--text);
-      transition: all 0.15s ease;
-    }
-    .look-chip:hover { border-color: var(--blue); }
-    .look-chip.active { background: var(--blue); color: #fff; box-shadow: 0 4px 10px rgba(9, 116, 255, 0.3); }
-    .play-reset {
-      margin-left: auto; font-size: 13px; color: var(--blue);
-      background: none; border: 0; cursor: pointer; padding: 6px 4px;
-    }
-    .play-reset:hover { text-decoration: underline; }
-    .play-caption { margin-top: 14px; font-size: 13px; color: var(--muted); text-align: center; }
+/* chips: radio groups, no script */
+.chips{border:0;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-width:0}
+.chips legend{width:100%;text-align:center;font-size:14px;color:var(--ink-2);margin-bottom:10px;padding:0}
+.chip{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;
+  background:var(--card);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;
+  box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s,transform .2s var(--ease)}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip:active{transform:scale(.96)}
+.chip:has(input:checked){background:var(--ink);color:#fff;box-shadow:none}
+.chip:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.chip .matte{width:20px;height:26px;border-radius:4px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.chip:has(.matte){padding-left:8px}
 
-    /* ---------- Positioning band ---------- */
-    .band {
-      position: relative; overflow: hidden;
-      background:
-        radial-gradient(90% 140% at 85% -20%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%),
-        linear-gradient(135deg, #0A6BEB, #0974FF 55%, #3E92FF);
-      border-radius: var(--r-l);
-      color: #fff; padding: 40px 28px;
-      box-shadow: 0 20px 50px rgba(9, 116, 255, 0.28);
-    }
-    .band::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); pointer-events: none; }
-    .band h2 { color: #fff; margin-top: 0; }
-    .band p { margin-top: 14px; font-size: 17px; color: rgba(255, 255, 255, 0.94); max-width: 46em; position: relative; }
-    @media (min-width: 720px) { .band { padding: 52px 52px; } }
+.looks:has(input[value=original]:checked) img[data-k=original],
+.looks:has(input[value=film]:checked) img[data-k=film],
+.looks:has(input[value=mono]:checked) img[data-k=mono],
+.looks:has(input[value=golden]:checked) img[data-k=golden],
+.looks:has(input[value=arctic]:checked) img[data-k=arctic],
+.masks:has(input[value=water]:checked) img[data-k=water],
+.masks:has(input[value=sky]:checked) img[data-k=sky],
+.masks:has(input[value=trees]:checked) img[data-k=trees]{opacity:1}
 
-    /* ---------- Feature cards ---------- */
-    .cards { margin-top: 36px; display: grid; gap: 16px; }
-    @media (min-width: 720px) { .cards { grid-template-columns: 1fr 1fr; gap: 20px; } }
-    .card {
-      background: var(--surface); border-radius: 20px; padding: 30px 26px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
-    .card .icon {
-      width: 46px; height: 46px; border-radius: 14px;
-      background: linear-gradient(180deg, #FFFFFF, #F3F8FF);
-      border: 1px solid #DCE9FB;
-      box-shadow: 0 4px 12px rgba(9, 116, 255, 0.1);
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 18px;
-    }
-    .card .icon svg { width: 22px; height: 22px; }
-    .card h3 { font-size: 20px; letter-spacing: -0.01em; }
-    .card p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+/* ---------- ribbon ---------- */
+.ribbon{margin-top:clamp(64px,9vw,112px);background:var(--accent);color:#fff;rotate:-1.6deg;
+  width:110%;margin-left:-5%;overflow:hidden;padding:16px 0;box-shadow:0 18px 40px -20px rgba(9,116,255,.6)}
+.track{display:flex;width:max-content;animation:scroll 55s linear infinite}
+.track span{font-size:clamp(18px,2.2vw,24px);font-weight:700;letter-spacing:-.02em;white-space:nowrap;padding:0 18px;display:flex;align-items:center;gap:36px}
+.track span::after{content:"";width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.55)}
+@keyframes scroll{to{transform:translateX(-50%)}}
 
-    /* Tools chips */
-    .tools { margin-top: 32px; }
-    .tools h3 { font-size: 17px; }
-    .tools h3 span { color: var(--muted); font-weight: 400; }
-    .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      font-size: 14px; font-weight: 500;
-      background: #fff; border: 1px solid var(--line);
-      border-radius: 999px; padding: 7px 14px; color: var(--text);
-      transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-    }
-    .chip:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
-    .chip.more { color: var(--blue); border-color: transparent; background: #EAF2FF; }
+/* ---------- sections ---------- */
+section.block{padding-top:clamp(84px,11vw,140px)}
+.head{display:flex;flex-direction:column;gap:14px;max-width:760px}
+.head.center{margin:0 auto;text-align:center;align-items:center}
+.head p{margin:0;color:var(--ink-2);font-size:clamp(17px,1.8vw,20px);text-wrap:pretty;max-width:36em}
 
-    /* ---------- Gallery ---------- */
-    #gallery { background: linear-gradient(180deg, #FFFFFF 0%, #F6F8FB 18%, #F6F8FB 82%, #FFFFFF 100%); }
-    .shots {
-      margin-top: 36px;
-      display: grid; grid-auto-flow: column; grid-auto-columns: 72%;
-      gap: 18px; overflow-x: auto; padding: 8px 4px 16px;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-    }
-    .shots::-webkit-scrollbar { display: none; }
-    @media (min-width: 720px) {
-      .shots { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible; }
-    }
-    .shot { scroll-snap-align: start; }
-    .shot-frame {
-      aspect-ratio: 9 / 19.5;
-      border-radius: var(--r-l);
-      overflow: hidden; position: relative;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .shot-frame:hover { transform: translateY(-4px) scale(1.01); box-shadow: var(--shadow-deep); }
-    .shot-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .shot figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); text-align: center; }
+/* bento: the app's own Home */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(64px,8vw,96px)}
+.tile{position:relative;background:var(--card);border-radius:var(--radius-l);padding:26px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:250px;min-width:0;
+  transition:transform .35s var(--ease)}
+.tile:hover{transform:translateY(-4px)}
+.tile h3{margin-top:2px}
+.tile p{margin:0;color:var(--ink-2);font-size:16px;line-height:1.4;max-width:24em}
+.tile .st{filter:drop-shadow(0 10px 14px rgba(16,24,40,.16))}
+.tile.pro{grid-column:1/span 2;grid-row:1/span 2;background:var(--night);color:#fff;min-height:456px;padding:32px}
+.tile.pro .eyebrow{color:rgba(255,255,255,.6)}
+.tile.pro p{color:rgba(255,255,255,.72);font-size:18px}
+.tile.pro h3{font-size:clamp(34px,4vw,48px);letter-spacing:-.035em}
+.tile.pro .st{width:min(46%,290px);right:-1%;top:-52px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.tile.pro > p:not(.eyebrow),.tile.pro .pills{max-width:56%}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pills span{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.88)}
+.tile.adjust{grid-column:3/span 2}
+.tile.adjust,.tile.filters,.tile.alchemy{min-height:220px}
 
-    /* ---------- Beta form ---------- */
-    .beta-card {
-      position: relative; overflow: hidden;
-      background: var(--surface); border-radius: var(--r-l);
-      padding: 40px 24px;
-    }
-    .beta-card::before {
-      content: ""; position: absolute; inset: -60% -30% 55% 40%;
-      background: radial-gradient(50% 60% at 60% 50%, rgba(9, 116, 255, 0.09), rgba(9, 116, 255, 0));
-      pointer-events: none;
-    }
-    @media (min-width: 720px) { .beta-card { padding: 56px; } }
-    .beta-card h2 { margin-top: 8px; }
-    form.signup { margin-top: 28px; max-width: 560px; position: relative; }
-    .field-row { display: flex; flex-direction: column; gap: 12px; }
-    @media (min-width: 560px) { .field-row { flex-direction: row; } }
-    .field-row input[type="email"] {
-      flex: 1; min-width: 0;
-      font-family: inherit; font-size: 17px;
-      padding: 13px 16px;
-      border: 1px solid var(--line); border-radius: 14px;
-      background: #fff; color: var(--text);
-      box-shadow: 0 2px 8px rgba(14, 23, 38, 0.04) inset;
-    }
-    .field-row input[type="email"]:focus {
-      outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue);
-    }
-    .consent { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; }
-    .consent input[type="checkbox"] {
-      width: 20px; height: 20px; margin-top: 2px; flex: none;
-      accent-color: var(--blue);
-    }
-    .consent label { font-size: 14px; color: var(--text); }
-    .consent a { color: var(--blue); }
-    .fine {
-      margin-top: 16px; font-size: 13px; color: var(--muted); max-width: 40em;
-    }
-    .fine a { color: var(--muted); }
+/* masks */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,96px);align-items:center}
+.split > *{min-width:0}
+.split .print{width:min(400px,100%);margin-left:auto;transform:rotate(1.6deg)}
+.split .chips{justify-content:flex-start}
+.split .chips legend{text-align:left}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.kinds span{font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent-text)}
 
-    /* ---------- Footer ---------- */
-    footer.site {
-      border-top: 1px solid var(--line);
-      padding: 32px 0 44px;
-      font-size: 14px; color: var(--muted);
-    }
-    .foot-row { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
-    .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
-    footer.site a { color: var(--muted); text-decoration: none; }
-    footer.site a:hover { color: var(--text); }
-    .no-track { margin-top: 14px; font-size: 13px; }
+/* library + academy */
+.pair{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-top:clamp(56px,7vw,84px)}
+.card{position:relative;background:var(--card);border-radius:var(--radius-l);padding:32px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card p{margin:0;color:var(--ink-2);font-size:17px;max-width:30em}
+.fan{position:relative;height:300px;margin-top:22px}
+.fan .print{position:absolute;width:180px;padding:8px 8px 10px;top:20px;transition:transform .4s var(--ease)}
+.fan .print img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:2px}
+.fan .print figcaption{font-size:12px;font-weight:600;color:var(--ink-2);padding-top:7px;text-align:center}
+.fan .p1{left:calc(50% - 250px);transform:rotate(-8deg)}
+.fan .p2{left:calc(50% - 90px);top:0;transform:rotate(1.5deg);z-index:1}
+.fan .p3{left:calc(50% + 70px);transform:rotate(9deg)}
+.fan:hover .p1{transform:rotate(-11deg) translateX(-14px)}
+.fan:hover .p3{transform:rotate(12deg) translateX(14px)}
+.card.academy{justify-content:space-between}
+.print.lesson{width:min(200px,70%);align-self:center;margin:24px 0 8px;padding:8px 8px 10px;transform:rotate(-3deg)}
+.print.lesson img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:2px}
+.print.lesson figcaption{font-size:12px;font-weight:600;color:var(--ink-2);padding-top:7px;text-align:center}
 
-    /* ---------- Scroll-in motion (progressive, reduced-motion aware) ---------- */
-    @media (prefers-reduced-motion: no-preference) {
-      @supports (animation-timeline: view()) {
-        .card, .shot, .band, .ba, .tools {
-          animation: rise 0.7s ease both;
-          animation-timeline: view();
-          animation-range: entry 0% entry 55%;
-        }
-      }
-    }
-    @keyframes rise {
-      from { opacity: 0.15; transform: translateY(26px); }
-      to { opacity: 1; transform: none; }
-    }
-  </style>
+/* promises */
+.promises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.promise{background:var(--card);border-radius:var(--radius-m);padding:24px;display:flex;gap:14px;align-items:flex-start}
+.promise svg{flex:none;width:28px;height:28px;color:var(--accent)}
+.promise b{display:block;font-size:17px;letter-spacing:-.01em}
+.promise span{display:block;color:var(--ink-2);font-size:15px;line-height:1.4;margin-top:2px}
+
+/* final band */
+.final{margin-top:clamp(84px,11vw,140px);background:var(--night);color:#fff;text-align:center;
+  padding-block:clamp(72px,10vw,120px);position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:-40% -10% auto;height:120%;
+  background:radial-gradient(40% 50% at 30% 40%,rgba(9,116,255,.35),transparent 70%),radial-gradient(35% 45% at 72% 55%,rgba(224,33,138,.28),transparent 70%);pointer-events:none}
+.final .stack{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px}
+.final .icon{width:132px;height:132px;border-radius:30px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+.final h2{max-width:12em}
+.final .fine{color:rgba(255,255,255,.62)}
+
+/* footer */
+footer{background:var(--night);color:rgba(255,255,255,.62);font-size:14px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.1);padding-top:24px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a{color:rgba(255,255,255,.86);text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile.pro{grid-column:1/-1;grid-row:auto;min-height:440px}
+  .tile.adjust{grid-column:1/-1}
+  .split{grid-template-columns:1fr}
+  .split .print{margin:8px auto 0;width:min(380px,84vw)}
+  .pair{grid-template-columns:1fr}
+  .promises{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .stage{width:80vw}
+  .tile{padding:20px}
+  .tile.pro{padding:24px;min-height:400px}
+  .tile.pro .st{width:44%;top:-36px}
+  .tile.pro > p:not(.eyebrow),.tile.pro .pills{max-width:none}
+  .tile.pro{padding-top:150px}
+  .tile.adjust,.tile.filters,.tile.alchemy{min-height:0}
+  .tile.filters p,.tile.alchemy p{font-size:14px}
+  .tile.filters h3,.tile.alchemy h3{font-size:21px}
+  .card{padding:24px}
+  .fan{height:220px}
+  .fan .print{width:106px}
+  .fan .print figcaption{font-size:11px}
+  .fan .p1{left:calc(50% - 140px)}
+  .fan .p2{left:calc(50% - 53px)}
+  .fan .p3{left:calc(50% + 34px)}
+  .store{padding-right:20px}
+  .store b{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .track{flex-wrap:wrap;width:auto;justify-content:center}
+  .track span[aria-hidden]{display:none}
+}
+</style>
 </head>
 <body>
-  <a class="skip" href="#beta">Skip to beta signup</a>
+<a class="skip" href="#get">Skip to download</a>
 
-  <header class="site">
-    <div class="wrap site-row">
-      <a class="wordmark" href="#top">
-        <img class="dot" src="media/icon-512.png" alt="" width="26" height="26">
-        True&nbsp;Color
-      </a>
-      <nav class="site-nav" aria-label="Site">
-        <a href="#features">Features</a>
-        <a href="#gallery">Screenshots</a>
-        <a href="privacy.html">Privacy</a>
-      </nav>
-      <a class="btn small" href="#beta">Join the beta</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="True Color, back to top"><img src="assets/icon-64.png" alt="" width="32" height="32">True Color</a>
+    <a class="get" href="https://apps.apple.com/app/true-color-layer-photo-editor/id6792055821">Get the app</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero: the App Store at the centre of it -->
+  <section class="hero">
+    <div class="wrap stack">
+      <p class="eyebrow blue rise">Photo editor for iPhone</p>
+      <h1 class="rise d1">Desktop-grade color.<br><span class="paint">In your pocket.</span></h1>
+      <p class="lede rise d2">Layers, masks, Curves and your own LUTs, with every step still editable. Grade like a pro, or just tap a look.</p>
+      <div class="cta rise d3" id="get">
+        <a class="store" href="https://apps.apple.com/app/true-color-layer-photo-editor/id6792055821">
+          <img src="assets/icon-400.webp" alt="" width="52" height="52">
+          <span><small>Free on the App Store</small><b>Get True Color</b></span>
+        </a>
+        <p class="fine">For iPhone with iOS 26 or later</p>
+      </div>
     </div>
-  </header>
 
-  <main id="top">
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <h1>Make the photo look<br><span class="accent">the way it felt.</span></h1>
-          <p class="lede">
-            True Color is a layered photo editor for iPhone: 26 adjustments, masks,
-            and your own LUTs. No AI deciding for you, and every change stays editable.
-          </p>
-          <div class="hero-cta">
-            <a class="btn" href="#beta">Join the TestFlight beta</a>
-            <a class="ghost" href="#features">See what’s inside ↓</a>
-          </div>
-          <div class="pills" role="list">
-            <span class="pill" role="listitem"><strong>iOS 26+</strong></span>
-            <span class="pill" role="listitem">Free during the <strong>beta</strong></span>
-            <span class="pill" role="listitem">Every edit <strong>undoable</strong></span>
-          </div>
+    <div class="stage looks rise d4">
+      <figure class="print">
+        <div class="frame">
+          <img data-k="original" src="assets/look-original.webp" alt="Overwater cabins at sunset, as shot" width="600" height="800">
+          <img data-k="film" src="assets/look-film.webp" alt="The same photo with the Film look" width="600" height="800">
+          <img data-k="mono" src="assets/look-mono.webp" alt="The same photo with the Mono look" width="600" height="800">
+          <img data-k="golden" src="assets/look-golden.webp" alt="The same photo with the Golden look" width="600" height="800">
+          <img data-k="arctic" src="assets/look-arctic.webp" alt="The same photo with the Arctic look" width="600" height="800">
         </div>
+      </figure>
+      <fieldset class="chips">
+        <legend>One photo, five looks. Tap one.</legend>
+        <label class="chip"><input type="radio" name="look" value="original" checked>Original</label>
+        <label class="chip"><input type="radio" name="look" value="film">Film</label>
+        <label class="chip"><input type="radio" name="look" value="mono">Mono</label>
+        <label class="chip"><input type="radio" name="look" value="golden">Golden</label>
+        <label class="chip"><input type="radio" name="look" value="arctic">Arctic</label>
+      </fieldset>
+    </div>
 
-        <div class="phone">
-          <div class="screen">
-            <video class="hero-video" autoplay muted loop playsinline
-                   preload="metadata" poster="media/hero-poster.jpg"
-                   aria-label="Screen recording: editing a macro photo of a bumblebee with adjustment layers in True Color">
-              <source src="media/hero-demo.mp4" type="video/mp4">
-            </video>
-            <img class="hero-poster" src="media/hero-poster.jpg"
-                 alt="The True Color editor with a macro photo of a bumblebee and the layer stack open">
-          </div>
-        </div>
+    <div class="ribbon" role="region" aria-label="The 22 adjustment layers">
+      <div class="track">
+        <span>Exposure</span><span>Brightness &amp; Contrast</span><span>Curves</span><span>Levels</span><span>Tone</span><span>Detail</span><span>Vibrance</span><span>White Balance</span><span>Hue &amp; Saturation</span><span>Color Balance</span><span>Selective Color</span><span>Black &amp; White</span><span>Lens</span><span>Channel Mixer</span><span>Filters</span><span>Vignette</span><span>Gradient Map</span><span>Grain</span><span>Posterize</span><span>Threshold</span><span>Invert</span><span>Color Fill</span>
+        <span aria-hidden="true">Exposure</span><span aria-hidden="true">Brightness &amp; Contrast</span><span aria-hidden="true">Curves</span><span aria-hidden="true">Levels</span><span aria-hidden="true">Tone</span><span aria-hidden="true">Detail</span><span aria-hidden="true">Vibrance</span><span aria-hidden="true">White Balance</span><span aria-hidden="true">Hue &amp; Saturation</span><span aria-hidden="true">Color Balance</span><span aria-hidden="true">Selective Color</span><span aria-hidden="true">Black &amp; White</span><span aria-hidden="true">Lens</span><span aria-hidden="true">Channel Mixer</span><span aria-hidden="true">Filters</span><span aria-hidden="true">Vignette</span><span aria-hidden="true">Gradient Map</span><span aria-hidden="true">Grain</span><span aria-hidden="true">Posterize</span><span aria-hidden="true">Threshold</span><span aria-hidden="true">Invert</span><span aria-hidden="true">Color Fill</span>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ============ BEFORE / AFTER ============ -->
-    <section class="ba-section" aria-label="Before and after">
-      <div class="wrap">
-        <p class="kicker">See it, not read it</p>
-        <h2>Same photo. Your call.</h2>
-        <p class="section-lede">
-          A flat capture on the left, a few layers of care on the right.
-          Sweep across it — in True Color, every step of that edit stays
-          editable, not baked in.
-        </p>
-
-        <div class="ba" id="ba">
-          <picture class="ba-img before" aria-hidden="true">
-            <source type="image/webp" srcset="media/castle-1200.webp 1200w, media/castle-1800.webp 1800w"
-                    sizes="(min-width: 1120px) 1040px, 100vw">
-            <img src="media/castle-1200.jpg"
-                 srcset="media/castle-1200.jpg 1200w, media/castle-1800.jpg 1800w"
-                 sizes="(min-width: 1120px) 1040px, 100vw"
-                 width="1200" height="750" loading="lazy" decoding="async"
-                 alt="The walls of Carcassonne at blue hour, straight off the phone and unedited">
-          </picture>
-          <picture class="ba-img after">
-            <source type="image/webp" srcset="media/castle-1200.webp 1200w, media/castle-1800.webp 1800w"
-                    sizes="(min-width: 1120px) 1040px, 100vw">
-            <img src="media/castle-1200.jpg"
-                 srcset="media/castle-1200.jpg 1200w, media/castle-1800.jpg 1800w"
-                 sizes="(min-width: 1120px) 1040px, 100vw"
-                 width="1200" height="750" loading="lazy" decoding="async"
-                 alt="The same frame after grading: deeper blue sky and warmer lit stone">
-          </picture>
-          <span class="ba-tag before">Before</span>
-          <span class="ba-tag after">After</span>
-          <div class="ba-handle" aria-hidden="true"></div>
-          <input class="ba-range" type="range" min="0" max="100" value="50"
-                 aria-label="Reveal the edited version">
-        </div>
-        <p class="ba-caption">
-          Left: straight off the phone, untouched. Right: the same frame, graded.
-        </p>
-      </div>
-    </section>
-
-    <!-- ============ PLAYGROUND ============ -->
-    <section id="play" aria-label="Interactive demo">
-      <div class="wrap">
-        <p class="kicker">Your turn</p>
-        <h2>Grade it yourself</h2>
-        <p class="section-lede">
-          Six layers from the editor, wired to this photo. Drag the sliders,
-          tap the eyes to switch a layer off, or apply a whole Look in one tap —
-          exactly how it feels in True Color.
-        </p>
-
-        <div class="play-grid">
-          <div class="play-photo">
-            <picture>
-              <source type="image/webp" srcset="media/bee-800.webp 800w, media/bee-1200.webp 1200w"
-                      sizes="(min-width: 820px) 520px, 100vw">
-              <img id="play-canvas" src="media/bee-800.jpg"
-                   srcset="media/bee-800.jpg 800w, media/bee-1200.jpg 1200w"
-                   sizes="(min-width: 820px) 520px, 100vw"
-                   width="800" height="1067" loading="lazy" decoding="async"
-                   alt="Macro photo of a bumblebee with yellow fur resting on a purple sage flower">
-            </picture>
-          </div>
-
-          <div class="play-panel">
-            <div class="play-layer" data-layer="exposure">
-              <div class="play-layer-top">
-                <span class="play-thumb" style="background:linear-gradient(135deg,#222,#eee)" aria-hidden="true"></span>
-                <span class="play-name">Exposure</span>
-                <span class="play-val" data-val>0.00</span>
-                <button class="play-eye" type="button" aria-label="Toggle Exposure layer" aria-pressed="true"><span class="dot"></span></button>
-              </div>
-              <input class="play-slider" type="range" min="-100" max="100" value="0" aria-label="Exposure">
-            </div>
-
-            <div class="play-layer" data-layer="contrast">
-              <div class="play-layer-top">
-                <span class="play-thumb" style="background:linear-gradient(90deg,#0E1726 0%,#0E1726 48%,#F0F3F7 52%,#F0F3F7 100%)" aria-hidden="true"></span>
-                <span class="play-name">Contrast</span>
-                <span class="play-val" data-val>100%</span>
-                <button class="play-eye" type="button" aria-label="Toggle Contrast layer" aria-pressed="true"><span class="dot"></span></button>
-              </div>
-              <input class="play-slider" type="range" min="50" max="180" value="100" aria-label="Contrast">
-            </div>
-
-            <div class="play-layer" data-layer="hue">
-              <div class="play-layer-top">
-                <span class="play-thumb" style="background:conic-gradient(#F5473B,#F5A623,#00C74C,#0974FF,#B86AD9,#F5473B)" aria-hidden="true"></span>
-                <span class="play-name">Hue</span>
-                <span class="play-val" data-val>0°</span>
-                <button class="play-eye" type="button" aria-label="Toggle Hue layer" aria-pressed="true"><span class="dot"></span></button>
-              </div>
-              <input class="play-slider" type="range" min="-60" max="60" value="0" aria-label="Hue shift">
-            </div>
-
-            <div class="play-layer" data-layer="saturation">
-              <div class="play-layer-top">
-                <span class="play-thumb" style="background:linear-gradient(90deg,#8E8E93,#F5473B)" aria-hidden="true"></span>
-                <span class="play-name">Saturation</span>
-                <span class="play-val" data-val>100%</span>
-                <button class="play-eye" type="button" aria-label="Toggle Saturation layer" aria-pressed="true"><span class="dot"></span></button>
-              </div>
-              <input class="play-slider" type="range" min="0" max="200" value="100" aria-label="Saturation">
-            </div>
-
-            <div class="play-layer" data-layer="bw">
-              <div class="play-layer-top">
-                <span class="play-thumb" style="background:linear-gradient(90deg,#0E1726,#8E8E93,#FFFFFF)" aria-hidden="true"></span>
-                <span class="play-name">Black &amp; White</span>
-                <span class="play-val" data-val>0%</span>
-                <button class="play-eye" type="button" aria-label="Toggle Black and White layer" aria-pressed="true"><span class="dot"></span></button>
-              </div>
-              <input class="play-slider" type="range" min="0" max="100" value="0" aria-label="Black and White">
-            </div>
-
-            <div class="play-layer" data-layer="dehaze">
-              <div class="play-layer-top">
-                <span class="play-thumb" style="background:linear-gradient(90deg,#C7D2E0,#7FA8DC,#0974FF)" aria-hidden="true"></span>
-                <span class="play-name">Dehaze</span>
-                <span class="play-val" data-val>0</span>
-                <button class="play-eye" type="button" aria-label="Toggle Dehaze layer" aria-pressed="true"><span class="dot"></span></button>
-              </div>
-              <input class="play-slider" type="range" min="0" max="100" value="0" aria-label="Dehaze">
-            </div>
-
-            <div class="play-looks">
-              <span class="play-looks-label">Looks:</span>
-              <button class="look-chip" type="button" data-look="golden">Golden Hour</button>
-              <button class="look-chip" type="button" data-look="cold">Cold Film</button>
-              <button class="look-chip" type="button" data-look="noir">Noir</button>
-              <button class="play-reset" type="button">Reset</button>
-            </div>
-          </div>
-        </div>
-        <p class="play-caption">
-          A taste, not the tool: the app itself goes to 26 adjustment types, masks,
-          Curves, and your own LUTs.
-        </p>
-      </div>
-    </section>
-
-    <!-- ============ POSITIONING ============ -->
-    <section aria-label="Positioning">
-      <div class="wrap">
-        <div class="band">
-          <h2>Easy to start. Hard to outgrow.</h2>
-          <p>
-            If Curves, Channel Mixer, and Selective Color are your daily tools, they’re
-            all here, arranged in a proper layer stack. Just starting out? Pick a filter,
-            move one slider, see what happens. You can’t break anything, every step is
-            undoable, and the deeper tools will wait quietly until you’re curious.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ FEATURES ============ -->
-    <section id="features">
-      <div class="wrap">
-        <p class="kicker">What’s inside</p>
-        <h2>Layers, masks, Looks, and speed</h2>
-        <p class="section-lede">
-          Four ideas hold True Color together. Each one is precise enough for a working
-          pro, and plain enough to learn by moving one slider and watching the photo.
-        </p>
-
-        <div class="cards">
-          <article class="card">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0974FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/>
-              </svg>
-            </div>
-            <h3>Build your edit in layers</h3>
-            <p>
-              Pick from 26 adjustment types, from Exposure and Levels to Curves, Split
-              Toning, and Channel Mixer. Each one lives on its own layer, so you can
-              reorder it, soften it, or switch it off next week. Nothing is baked in
-              until you export.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0974FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>
-              </svg>
-            </div>
-            <h3>Touch only what needs touching</h3>
-            <p>
-              Paint a mask to keep an adjustment exactly where you want it, or use
-              Blend If to limit it to just the shadows or just the highlights. Brighten
-              a face without washing out the sky behind it. If you’ve ever dodged and
-              burned a print, your hands already know this.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0974FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 12h18M12 3v18"/>
-              </svg>
-            </div>
-            <h3>Find your look, then keep it</h3>
-            <p>
-              Start with the built-in filters, or bring your own LUTs (.cube and .3dl).
-              When an edit finally feels like you, save the whole stack as a Look and
-              give the next photo the same treatment in one tap.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0974FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>
-              </svg>
-            </div>
-            <h3>See the real photo as you drag</h3>
-            <p>
-              No postage-stamp preview, no wait and see. Move a slider and the
-              full-resolution photo answers instantly, so your eye stays on the
-              picture and you can trust exactly what you see.
-            </p>
-          </article>
-        </div>
-
-        <div class="tools">
-          <h3>26 adjustment types. <span>Here are twelve:</span></h3>
-          <div class="chips">
-            <span class="chip">Levels</span>
-            <span class="chip">Curves</span>
-            <span class="chip">Color Balance</span>
-            <span class="chip">Selective Color</span>
-            <span class="chip">Split Toning</span>
-            <span class="chip">Shadows &amp; Highlights</span>
-            <span class="chip">Dehaze</span>
-            <span class="chip">Channel Mixer</span>
-            <span class="chip">Hue/Saturation</span>
-            <span class="chip">Black &amp; White</span>
-            <span class="chip">Gradient Map</span>
-            <span class="chip">Exposure</span>
-            <span class="chip more">+ 14 more</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ GALLERY ============ -->
-    <section id="gallery">
-      <div class="wrap">
-        <p class="kicker">Screenshots</p>
-        <h2>Take a look around</h2>
-
-        <div class="shots">
-          <figure class="shot">
-            <div class="shot-frame">
-              <picture>
-                <source type="image/webp" srcset="media/shot-1-home-400.webp 400w, media/shot-1-home-800.webp 800w"
-                        sizes="(min-width: 720px) 195px, 72vw">
-                <img src="media/shot-1-home-400.jpg"
-                     srcset="media/shot-1-home-400.jpg 400w, media/shot-1-home-800.jpg 800w"
-                     sizes="(min-width: 720px) 195px, 72vw"
-                     width="400" height="869" loading="lazy" decoding="async"
-                     alt="The True Color home screen with saved edits, the tool grid and saved Looks">
-              </picture>
-            </div>
-            <figcaption>Your edits, your tools and your saved Looks, all on one screen</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <picture>
-                <source type="image/webp" srcset="media/shot-2-layers-400.webp 400w, media/shot-2-layers-800.webp 800w"
-                        sizes="(min-width: 720px) 195px, 72vw">
-                <img src="media/shot-2-layers-400.jpg"
-                     srcset="media/shot-2-layers-400.jpg 400w, media/shot-2-layers-800.jpg 800w"
-                     sizes="(min-width: 720px) 195px, 72vw"
-                     width="400" height="869" loading="lazy" decoding="async"
-                     alt="The layers panel showing a stack of adjustment layers grouped into a folder">
-              </picture>
-            </div>
-            <figcaption>The layer stack: your whole edit, in order, always reversible</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <picture>
-                <source type="image/webp" srcset="media/shot-3-curves-400.webp 400w, media/shot-3-curves-800.webp 800w"
-                        sizes="(min-width: 720px) 195px, 72vw">
-                <img src="media/shot-3-curves-400.jpg"
-                     srcset="media/shot-3-curves-400.jpg 400w, media/shot-3-curves-800.jpg 800w"
-                     sizes="(min-width: 720px) 195px, 72vw"
-                     width="400" height="869" loading="lazy" decoding="async"
-                     alt="The Curves panel with an RGB curve drawn over a live histogram">
-              </picture>
-            </div>
-            <figcaption>Curves, with the real photo answering every move</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <picture>
-                <source type="image/webp" srcset="media/shot-4-selective-400.webp 400w, media/shot-4-selective-800.webp 800w"
-                        sizes="(min-width: 720px) 195px, 72vw">
-                <img src="media/shot-4-selective-400.jpg"
-                     srcset="media/shot-4-selective-400.jpg 400w, media/shot-4-selective-800.jpg 800w"
-                     sizes="(min-width: 720px) 195px, 72vw"
-                     width="400" height="869" loading="lazy" decoding="async"
-                     alt="The Selective Color panel with CMYK sliders for a single colour range">
-              </picture>
-            </div>
-            <figcaption>Selective Color: CMYK tweaks inside one colour</figcaption>
-          </figure>
-          <figure class="shot">
-            <div class="shot-frame">
-              <picture>
-                <source type="image/webp" srcset="media/shot-5-filters-400.webp 400w, media/shot-5-filters-800.webp 800w"
-                        sizes="(min-width: 720px) 195px, 72vw">
-                <img src="media/shot-5-filters-400.jpg"
-                     srcset="media/shot-5-filters-400.jpg 400w, media/shot-5-filters-800.jpg 800w"
-                     sizes="(min-width: 720px) 195px, 72vw"
-                     width="400" height="869" loading="lazy" decoding="async"
-                     alt="The Filters gallery with built-in styles and an intensity slider">
-              </picture>
-            </div>
-            <figcaption>Built-in filters alongside your own LUTs (.cube and .3dl)</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ BETA SIGNUP ============ -->
-    <section id="beta">
-      <div class="wrap">
-        <div class="beta-card">
-          <p class="kicker">Public beta</p>
-          <h2>Join the TestFlight beta</h2>
-          <p class="section-lede">
-            True Color is nearly ready. Leave your email and you’ll get exactly two
-            kinds of mail: the occasional bit of news, and your TestFlight invitation
-            when the beta opens. The beta is free, and you can unsubscribe anytime.
-          </p>
-
-          <!--
-            Buttondown embed form (account: sandbox).
-            Before the first send: confirm double opt-in is ON and set a physical
-            mailing address in Buttondown — see README.md “Email-розсилка (Buttondown)”.
-          -->
-          <form class="signup" action="https://buttondown.com/api/emails/embed-subscribe/sandbox" method="post">
-            <div class="field-row">
-              <label class="sr-only" for="bd-email">Email address</label>
-              <input type="email" name="email" id="bd-email" placeholder="you@example.com"
-                     autocomplete="email" inputmode="email" required>
-              <button type="submit" class="btn">Join the beta</button>
-            </div>
-            <input type="hidden" name="tag" value="testflight-beta">
-
-            <div class="consent">
-              <input type="checkbox" id="bd-consent" required>
-              <label for="bd-consent">
-                I agree to receive news about True Color and an invitation to the
-                TestFlight beta. Details in the <a href="privacy.html">Privacy&nbsp;Policy</a>.
-              </label>
-            </div>
-
-            <p class="fine">
-              Double opt-in: we’ll first send you a confirmation email — you’re only
-              subscribed once you click it. Every email includes a one-click unsubscribe.
-              To withdraw consent or delete your data at any time, write to
-              <a href="mailto:connect@gettruecolor.com">connect@gettruecolor.com</a>.
-              We store your email address and the timestamp of your consent — nothing else.
-            </p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site">
+  <!-- Four ways in: the app's Home, as a bento -->
+  <section class="block">
     <div class="wrap">
-      <div class="foot-row">
-        <span>© 2026 True Color</span>
-        <div class="foot-links">
-          <a href="support.html">Support</a>
-          <a href="terms.html">Terms of Service</a>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="mailto:connect@gettruecolor.com">Contact</a>
+      <div class="head center">
+        <p class="eyebrow blue">Four ways in</p>
+        <h2>Start with a tap.<br>Go as deep as you like.</h2>
+      </div>
+      <div class="bento">
+        <article class="tile pro">
+          <img class="st" src="assets/sticker-bust.webp" alt="" aria-hidden="true" loading="lazy" width="529" height="600">
+          <p class="eyebrow">Desktop-grade</p>
+          <h3>Pro Editor</h3>
+          <p>A real layer stack with blend modes, opacity and Blend If. Twenty-two adjustment layers, and nothing is baked in until you save.</p>
+          <div class="pills"><span>Curves</span><span>Levels</span><span>Selective Color</span><span>Channel Mixer</span><span>Masks</span><span>RAW</span></div>
+        </article>
+        <article class="tile adjust">
+          <p class="eyebrow">Quick fix</p>
+          <h3>Adjust</h3>
+          <p>Light, color and detail in a few swipes.</p>
+        </article>
+        <article class="tile filters">
+          <p class="eyebrow">One tap</p>
+          <h3>Filters</h3>
+          <p>Film, cinema and your own looks.</p>
+        </article>
+        <article class="tile alchemy">
+          <p class="eyebrow">Play</p>
+          <h3>Alchemy</h3>
+          <p>Mix styles with a fingertip.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Masks -->
+  <section class="block">
+    <div class="wrap split masks">
+      <div>
+        <div class="head">
+          <p class="eyebrow blue">Masks</p>
+          <h2>Touch only what needs touching.</h2>
+          <p>Warm the water, then the sky, then the trees, and leave the rest of the photo alone. Brush a mask by hand, or let the app find the subject and the depth for you.</p>
+        </div>
+        <fieldset class="chips">
+          <legend>Grow the mask:</legend>
+          <label class="chip"><input type="radio" name="mask" value="water" checked><img class="matte" src="assets/matte-water.webp" alt="" width="150" height="200">The water</label>
+          <label class="chip"><input type="radio" name="mask" value="sky"><img class="matte" src="assets/matte-sky.webp" alt="" width="150" height="200">+ The sky</label>
+          <label class="chip"><input type="radio" name="mask" value="trees"><img class="matte" src="assets/matte-trees.webp" alt="" width="150" height="200">+ The trees</label>
+        </fieldset>
+        <div class="kinds" aria-label="Five kinds of mask"><span>Subject</span><span>Depth</span><span>Gradient</span><span>Brush</span><span>Luminosity</span></div>
+      </div>
+      <figure class="print">
+        <div class="frame">
+          <img data-k="water" src="assets/mask-water.webp" alt="A cove with a sailboat, the edit masked to the water" width="720" height="960" loading="lazy">
+          <img data-k="sky" src="assets/mask-sky.webp" alt="The same cove, the edit masked to the water and the sky" width="720" height="960" loading="lazy">
+          <img data-k="trees" src="assets/mask-trees.webp" alt="The same cove, the edit masked to the water, the sky and the trees" width="720" height="960" loading="lazy">
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Library + Academy -->
+  <section class="block">
+    <div class="wrap">
+      <div class="head center">
+        <p class="eyebrow blue">Your color library</p>
+        <h2>Find your look.<br>Keep it for good.</h2>
+      </div>
+      <div class="pair">
+        <article class="card">
+          <h3>Looks &amp; LUTs</h3>
+          <p>Save any edit as a Look and give the next photo the same treatment in one tap. Bring your own .cube and .3dl LUTs.</p>
+          <div class="fan">
+            <figure class="print p1"><img src="assets/style-neon.webp" alt="A red car on a seaside promenade, Neon Nights" loading="lazy" width="720" height="960"><figcaption>Neon Nights</figcaption></figure>
+            <figure class="print p2"><img src="assets/style-riviera.webp" alt="The same car, Riviera Film" loading="lazy" width="720" height="960"><figcaption>Riviera Film</figcaption></figure>
+            <figure class="print p3"><img src="assets/style-pastel.webp" alt="The same car, Candy Pastel" loading="lazy" width="720" height="960"><figcaption>Candy Pastel</figcaption></figure>
+          </div>
+        </article>
+        <article class="card academy">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <p class="eyebrow">Learn by doing</p>
+            <h3>Academy</h3>
+            <p>Short lessons on real photos, with the tools right there. Learn why a move works, not just where to tap.</p>
+          </div>
+          <figure class="print lesson"><img src="assets/lesson-lead-the-eye.webp" alt="A red umbrella in a pale stone courtyard, seen from above" loading="lazy" width="600" height="800"><figcaption>Lesson: Lead the eye</figcaption></figure>
+        </article>
+      </div>
+      <div class="promises">
+        <div class="promise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4"/><path d="M9.5 10.5l1.8 1.8 3.4-3.6"/></svg>
+          <div><b>Your photos stay on your iPhone</b><span>Edited on the device. Never uploaded, never used to train anything.</span></div>
+        </div>
+        <div class="promise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+          <div><b>Every step stays editable</b><span>Layers sit over the original. Switch one off next week.</span></div>
+        </div>
+        <div class="promise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg>
+          <div><b>No account</b><span>Open the app and start. Nothing to sign up for.</span></div>
         </div>
       </div>
-      <p class="no-track">This site sets no cookies and runs no trackers.</p>
     </div>
-  </footer>
+  </section>
 
-  <script>
-    // Progressive enhancement for the before/after slider.
-    // Without JS the block still shows a clean 50/50 split.
-    (function () {
-      var ba = document.getElementById('ba');
-      if (!ba) return;
-      var range = ba.querySelector('.ba-range');
+  <!-- Final call -->
+  <section class="final">
+    <div class="wrap stack">
+      <img class="icon" src="assets/icon-400.webp" alt="True Color app icon" width="132" height="132" loading="lazy">
+      <h2>Make the photo look the way it&nbsp;felt.</h2>
+      <a class="store light" href="https://apps.apple.com/app/true-color-layer-photo-editor/id6792055821">
+        <img src="assets/icon-400.webp" alt="" width="52" height="52" loading="lazy">
+        <span><small>Free on the App Store</small><b>Get True Color</b></span>
+      </a>
+      <p class="fine">For iPhone with iOS 26 or later. Pro unlocks every layer, mask and look.</p>
+    </div>
+  </section>
+</main>
 
-      function setPos(p) {
-        p = Math.min(100, Math.max(0, p));
-        ba.style.setProperty('--pos', p + '%');
-        range.value = p;
-      }
-
-      // Touch drag and keyboard arrows keep working through the range input.
-      range.addEventListener('input', function () { setPos(Number(range.value)); });
-
-      // With a mouse, the split just follows the cursor — no click needed.
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        ba.addEventListener('pointermove', function (e) {
-          if (e.pointerType && e.pointerType !== 'mouse') return;
-          var r = ba.getBoundingClientRect();
-          setPos((e.clientX - r.left) / r.width * 100);
-        });
-      }
-    })();
-
-    // "Grade it yourself" playground: three layers driving CSS filters.
-    // Without JS the panel is inert but the section still reads fine.
-    (function () {
-      var canvas = document.getElementById('play-canvas');
-      if (!canvas) return;
-
-      // Layer order here is the order the filters stack, top row first.
-      var layers = {
-        exposure:   { on: true, value: 0,   fmt: function (v) { return (v > 0 ? '+' : '') + (v / 100).toFixed(2); },
-                      css: function (v) { return 'brightness(' + (1 + v / 250).toFixed(3) + ')'; } },
-        contrast:   { on: true, value: 100, fmt: function (v) { return v + '%'; },
-                      css: function (v) { return 'contrast(' + (v / 100).toFixed(2) + ')'; } },
-        hue:        { on: true, value: 0,   fmt: function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '°'; },
-                      css: function (v) { return 'hue-rotate(' + v + 'deg)'; } },
-        saturation: { on: true, value: 100, fmt: function (v) { return v + '%'; },
-                      css: function (v) { return 'saturate(' + (v / 100).toFixed(2) + ')'; } },
-        bw:         { on: true, value: 0,   fmt: function (v) { return v + '%'; },
-                      css: function (v) { return 'grayscale(' + (v / 100).toFixed(2) + ')'; } },
-        // Dehaze reads as "cut through the haze": more bite, a touch more colour.
-        dehaze:     { on: true, value: 0,   fmt: function (v) { return String(v); },
-                      css: function (v) {
-                        return 'contrast(' + (1 + v / 300).toFixed(3) + ') saturate(' + (1 + v / 260).toFixed(3) + ')';
-                      } }
-      };
-      var looks = {
-        golden: { exposure: 12, contrast: 112, hue: -16, saturation: 128, bw: 0,   dehaze: 30 },
-        cold:   { exposure: 4,  contrast: 108, hue: 14,  saturation: 74,  bw: 0,   dehaze: 15 },
-        noir:   { exposure: 10, contrast: 132, hue: 0,   saturation: 100, bw: 100, dehaze: 35 }
-      };
-      var defaults = { exposure: 0, contrast: 100, hue: 0, saturation: 100, bw: 0, dehaze: 0 };
-      var chips = document.querySelectorAll('.look-chip');
-
-      function render() {
-        var parts = [];
-        for (var k in layers) if (layers[k].on) parts.push(layers[k].css(layers[k].value));
-        canvas.style.filter = parts.join(' ');
-      }
-      function fill(slider) {
-        var p = (slider.value - slider.min) / (slider.max - slider.min) * 100;
-        slider.style.background =
-          'linear-gradient(to right, var(--blue) ' + p + '%, var(--line) ' + p + '%)';
-      }
-      function clearChips() {
-        chips.forEach(function (c) { c.classList.remove('active'); });
-      }
-
-      document.querySelectorAll('.play-layer').forEach(function (row) {
-        var key = row.dataset.layer;
-        var layer = layers[key];
-        var slider = row.querySelector('.play-slider');
-        var val = row.querySelector('[data-val]');
-        var eye = row.querySelector('.play-eye');
-        layer.sync = function () {
-          slider.value = layer.value;
-          val.textContent = layer.fmt(layer.value);
-          row.classList.toggle('off', !layer.on);
-          eye.setAttribute('aria-pressed', String(layer.on));
-          fill(slider);
-        };
-        slider.addEventListener('input', function () {
-          layer.value = Number(slider.value);
-          layer.on = true;
-          clearChips();
-          layer.sync(); render();
-        });
-        eye.addEventListener('click', function () {
-          layer.on = !layer.on;
-          clearChips();
-          layer.sync(); render();
-        });
-        layer.sync();
-      });
-
-      chips.forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          var preset = looks[chip.dataset.look];
-          for (var k in layers) {
-            layers[k].value = preset[k];
-            layers[k].on = true;
-            layers[k].sync();
-          }
-          clearChips();
-          chip.classList.add('active');
-          render();
-        });
-      });
-
-      document.querySelector('.play-reset').addEventListener('click', function () {
-        for (var k in layers) {
-          layers[k].value = defaults[k];
-          layers[k].on = true;
-          layers[k].sync();
-        }
-        clearChips();
-        render();
-      });
-
-      render();
-    })();
-  </script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 True Color · This site sets no cookies and runs no trackers.</span>
+    <nav aria-label="Legal and support">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:connect@gettruecolor.com">connect@gettruecolor.com</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
