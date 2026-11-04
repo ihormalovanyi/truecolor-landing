@@ -22,6 +22,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/fakeui.css">
+<script src="assets/demos.js" defer></script>
 <style>
 :root{
   --bg:#F0F3F7;            /* DS surface, lightGrey */
@@ -105,45 +107,38 @@ h3{font-size:clamp(22px,2.4vw,28px);line-height:1.1;letter-spacing:-.025em;font-
 .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}.rise.d4{animation-delay:.36s}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-/* the layer stack, taken apart and put back together */
-.stage{position:relative;height:clamp(440px,64vw,640px);perspective:2400px;display:grid;place-items:center;margin-top:clamp(8px,3vw,24px)}
-.stack{--w:clamp(196px,30vw,300px);--gap:clamp(52px,7.6vw,84px);--shift:calc(var(--w)*-.3);translate:var(--shift) 0;position:relative;width:var(--w);aspect-ratio:3/4;
-  transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-36deg);margin-top:calc(var(--gap)*1.6);
-  animation:stack 11s var(--ease) infinite}
+/* the layer stack: the photo comes apart into its layers and folds back together.
+   assets/demos.js drives --s (0 together, 1 apart) and the tilt; each plate is that layer's own output. */
+.stage{--s:0;--tx:0;--ty:0;position:relative;height:clamp(470px,64vw,670px);perspective:2400px;display:grid;place-items:center;
+  margin-top:clamp(8px,3vw,24px);touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.stage:focus-visible{outline-offset:-8px}
+.stack{--w:clamp(196px,30vw,300px);--gap:clamp(52px,7.6vw,84px);--shift:calc(var(--w)*-.3);position:relative;width:var(--w);aspect-ratio:3/4;
+  transform-style:preserve-3d;margin-top:-44px;
+  translate:calc(var(--shift)*var(--s)) calc(var(--gap)*1.5*var(--s));
+  transform:rotateX(calc(var(--s)*56deg + var(--ty)*1deg)) rotateZ(calc(var(--s)*-36deg + var(--tx)*1deg)) scale(calc(1.12 - var(--s)*.12))}
 .plate{position:absolute;inset:0;border-radius:10px;transform-style:preserve-3d;
-  transform:translateZ(calc(var(--i)*var(--gap)));animation:plate 11s var(--ease) infinite}
+  transform:translateZ(calc(var(--i)*(var(--gap)*var(--s) + .8px) + var(--bob,0px)))}
 .skin{position:absolute;inset:0;border-radius:10px;overflow:hidden}
-.skin > img,.skin > svg{width:100%;height:100%;object-fit:cover;display:block}
-.p0 .skin{box-shadow:0 40px 60px -20px rgba(16,24,40,.55)}
-.p1 .skin{background:rgba(12,14,26,.34);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);--o:1;opacity:1;animation:mid 11s var(--ease) infinite}
-.p1 .skin path.c{filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
-.p2 .skin{--o:.8;opacity:.8;animation:mid 11s var(--ease) infinite;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
-.p3 .skin{background:linear-gradient(140deg,#0974FF,#7A80FF 35%,#E0218A 70%,#F5A631);--o:.5;opacity:.5;
-  animation:mid 11s var(--ease) infinite;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
-.p4 .skin{opacity:0;animation:result 11s var(--ease) infinite;box-shadow:0 40px 60px -20px rgba(16,24,40,.55)}
-.tag{position:absolute;left:100%;top:100%;transform-origin:0 0;transform:rotateZ(36deg) rotateX(-56deg) translate(14px,-50%);
-  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;background:#fff;color:var(--ink);
-  font-size:15px;font-weight:600;letter-spacing:-.01em;padding:8px 13px 8px 10px;border-radius:999px;
-  box-shadow:0 10px 24px -10px rgba(16,24,40,.45);animation:tag 11s var(--ease) infinite}
+.skin > img,.skin > canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.p0 .skin{box-shadow:0 40px 60px -20px rgba(16,24,40,.55);background:#1b2233}
+.p1 .skin{box-shadow:0 30px 44px -26px rgba(16,24,40,calc(.6*var(--s)))}
+.p2 .skin,.p3 .skin{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,calc(.65*var(--s))),0 0 0 .5px rgba(16,24,40,calc(.15*var(--s)))}
+.tag{position:absolute;left:100%;top:100%;transform-origin:0 0;
+  transform:rotateZ(calc(var(--s)*36deg)) rotateX(calc(var(--s)*-56deg)) translate(14px,-50%);
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:#fff;color:var(--ink);line-height:1.15;
+  font-size:15px;font-weight:600;letter-spacing:-.01em;padding:8px 14px 8px 10px;border-radius:999px;
+  box-shadow:0 10px 24px -10px rgba(16,24,40,.45);opacity:clamp(0,calc((var(--s) - .6)*4),1);pointer-events:none}
 .tag svg.i{color:var(--accent)}
+.tag small{display:block;font-size:12px;font-weight:500;color:var(--ink-2)}
 .tag .sm{display:none}
-@keyframes stack{
-  0%,38%{transform:rotateX(56deg) rotateZ(-36deg);margin-top:calc(var(--gap)*1.6);translate:var(--shift) 0}
-  50%,84%{transform:rotateX(0deg) rotateZ(0deg) scale(1.12);margin-top:0;translate:0 0}
-  96%,100%{transform:rotateX(56deg) rotateZ(-36deg);margin-top:calc(var(--gap)*1.6);translate:var(--shift) 0}}
-@keyframes plate{
-  0%,38%{transform:translateZ(calc(var(--i)*var(--gap)))}
-  50%,84%{transform:translateZ(calc(var(--i)*.6px))}
-  96%,100%{transform:translateZ(calc(var(--i)*var(--gap)))}}
-@keyframes mid{0%,40%{opacity:var(--o)}48%,88%{opacity:0}96%,100%{opacity:var(--o)}}
-@keyframes result{0%,44%{opacity:0}52%,84%{opacity:1}92%,100%{opacity:0}}
-@keyframes tag{0%,34%{opacity:1}38%,96%{opacity:0}100%{opacity:1}}
-.stage-cap{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:grid;font-size:14px;color:var(--ink-2);white-space:nowrap}
-.stage-cap span{grid-area:1/1;transition:opacity .3s}
-.stage-cap .c1{animation:capA 11s var(--ease) infinite}
-.stage-cap .c2{opacity:0;animation:capB 11s var(--ease) infinite}
-@keyframes capA{0%,40%{opacity:1}46%,90%{opacity:0}96%,100%{opacity:1}}
-@keyframes capB{0%,46%{opacity:0}54%,84%{opacity:1}90%,100%{opacity:0}}
+.stage-cap{position:absolute;left:0;right:0;bottom:0;display:grid;justify-items:center;gap:6px;margin:0;font-size:14px;color:var(--ink-2);pointer-events:none}
+.stage-cap .cc{display:grid}
+.stage-cap .cc span{grid-area:1/1}
+.stage-cap .c1{opacity:clamp(0,calc((var(--s) - .5)*5),1)}
+.stage-cap .c2{opacity:clamp(0,calc((.5 - var(--s))*5),1)}
+.stage-cap .hint{font-size:13px;font-weight:600;color:var(--accent-text)}
+@media (hover:hover){.stage-cap .hint .t{display:none}}
+@media (hover:none){.stage-cap .hint .m{display:none}}
 
 /* ---------- ribbon ---------- */
 .ribbon{margin-top:clamp(56px,8vw,96px);background:var(--accent);color:#fff;rotate:-1.6deg;
@@ -184,125 +179,93 @@ section.block{padding-top:clamp(84px,11vw,140px)}
 .tile.alchemy .st{width:clamp(76px,8vw,104px);right:-6px;top:-30px;rotate:-4deg}
 .tile.filters p,.tile.alchemy p{max-width:13em}
 
-/* ---------- the toolkit ---------- */
-.kit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:clamp(56px,7vw,84px)}
-.f{position:relative;background:var(--card);border-radius:var(--radius-l);overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.f .ftxt{padding:24px 26px 26px;display:flex;flex-direction:column;gap:8px}
-.f h3{display:flex;align-items:center;gap:10px}
-.f h3 svg.i{color:var(--accent);width:.95em;height:.95em}
-.f p{margin:0;color:var(--ink-2);font-size:16px;line-height:1.45;max-width:30em}
-.f .pic{position:relative;flex:1;min-height:260px;background:#dfe4ea;overflow:hidden}
-.f .pic > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.f-curves{grid-column:span 4;grid-row:span 2}
-.f-hsl{grid-column:span 2;grid-row:span 2}
-.f-bw,.f-filters,.f-alchemy{grid-column:span 2}
-.f-stack,.f-rest{grid-column:span 3}
-.f-curves .pic{min-height:420px}
-.f-hsl .pic{min-height:420px}
-/* before / after sweep */
-.sweep .after{clip-path:inset(0 0 0 50%);animation:sweep 8s var(--ease) infinite}
-.sweep .line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.35);animation:line 8s var(--ease) infinite}
-.sweep .line::after{content:"";position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-@keyframes sweep{0%,8%{clip-path:inset(0 0 0 82%)}42%,58%{clip-path:inset(0 0 0 18%)}92%,100%{clip-path:inset(0 0 0 82%)}}
-@keyframes line{0%,8%{left:82%}42%,58%{left:18%}92%,100%{left:82%}}
-.ba{position:absolute;top:14px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.35);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:5px 10px;border-radius:999px}
-.ba.l{left:14px}.ba.r{right:14px}
-.curve-card{position:absolute;right:16px;bottom:16px;width:min(46%,220px);aspect-ratio:1;border-radius:18px;background:rgba(12,14,22,.62);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-.curve-card svg{width:100%;height:100%;display:block}
-/* hue & saturation: only the blues move */
-.f-hsl .pic img.h1{opacity:0;animation:h1 9s ease-in-out infinite}
-.f-hsl .pic img.h2{opacity:0;animation:h2 9s ease-in-out infinite}
-@keyframes h1{0%,28%{opacity:0}36%,61%{opacity:1}69%,100%{opacity:0}}
-@keyframes h2{0%,61%{opacity:0}69%,92%{opacity:1}100%{opacity:0}}
-.bands{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;gap:4px;padding:10px 12px;border-radius:16px;
-  background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.bands i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-.bands i.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--accent)}
-/* black & white channels */
-.chan{position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:10px;border-radius:16px;
-  background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.chan i{height:6px;border-radius:3px;background:linear-gradient(90deg,#222,var(--c));position:relative}
-.chan i::after{content:"";position:absolute;top:50%;left:var(--v);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-/* filters strip */
-.strip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:18px;background:linear-gradient(180deg,#e9edf2,#dfe4ea)}
-.strip figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-2)}
-.strip img{width:64px;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:0 6px 14px -8px rgba(16,24,40,.5)}
-.strip figure.on img{width:92px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--accent),0 14px 24px -12px rgba(16,24,40,.6)}
-.strip figure.on{color:var(--ink)}
-/* alchemy pad */
-.pad{position:absolute;inset:18px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-.pad img{width:100%;height:100%;object-fit:cover}
-.pad .q{position:relative;overflow:hidden}
-.pad .q span{position:absolute;bottom:8px;left:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:999px;
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.pad .q:nth-child(2) span,.pad .q:nth-child(4) span{left:auto;right:8px}
-.pad .q:nth-child(1) span,.pad .q:nth-child(2) span{bottom:auto;top:8px}
-.pad::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.0) 0,rgba(255,255,255,0) 30%),linear-gradient(#0000,#0000);pointer-events:none}
-.puck{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;left:50%;top:50%;
-  background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px) saturate(1.4);backdrop-filter:blur(6px) saturate(1.4);
-  box-shadow:0 0 0 3px #fff,0 10px 24px rgba(0,0,0,.35);animation:puck 9s ease-in-out infinite}
-@keyframes puck{0%,100%{left:50%;top:50%}25%{left:30%;top:34%}50%{left:66%;top:40%}75%{left:42%;top:68%}}
-.pad .cross{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - .5px),rgba(255,255,255,.7) 0 calc(50% + .5px),transparent 0),linear-gradient(transparent calc(50% - .5px),rgba(255,255,255,.7) 0 calc(50% + .5px),transparent 0)}
-/* layer stack mock */
-.layers{position:absolute;inset:18px;display:flex;flex-direction:column;gap:8px;justify-content:center}
-.lrow{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:9px 12px;box-shadow:0 6px 16px -10px rgba(16,24,40,.35)}
-.lrow .th{width:38px;height:38px;border-radius:9px;flex:none;object-fit:cover;background:var(--bg);display:grid;place-items:center;color:var(--accent)}
-.lrow .th svg.i{width:20px;height:20px}
-.lrow b{font-size:15px;letter-spacing:-.01em;display:block}
-.lrow small{font-size:12.5px;color:var(--ink-2)}
-.lrow .eye{margin-left:auto;color:var(--ink-2)}
-.lrow.sel{box-shadow:0 0 0 2px var(--accent),0 6px 16px -10px rgba(16,24,40,.35)}
-/* the rest of the toolkit */
-.rest{position:absolute;inset:18px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px}
-.rest span{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600;
-  box-shadow:0 4px 12px -8px rgba(16,24,40,.35)}
-.rest svg.i{color:var(--accent)}
-.f-stack .pic{min-height:310px}
-.f-stack .pic,.f-rest .pic,.f-filters .pic,.f-alchemy .pic,.f-bw .pic{background:linear-gradient(180deg,#e9edf2,#dfe4ea)}
+/* ---------- the toolkit: live demos (assets/demos.js) with the app's controls (assets/fakeui.css) ---------- */
+.live{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#00C74C;box-shadow:0 0 0 4px rgba(0,199,76,.16)}
+.feat{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:clamp(32px,5vw,64px);align-items:center;margin-top:clamp(84px,10vw,132px)}
+.feat.rev{grid-template-columns:minmax(0,1.26fr) minmax(0,.74fr)}
+.feat.rev .ftext{order:2}
+.ftext{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ftext h3{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.04em;line-height:1.02}
+.ftext h2{font-size:clamp(34px,4.4vw,54px)}
+.ftext p{margin:0;color:var(--ink-2);font-size:clamp(17px,1.7vw,19px);line-height:1.5;max-width:28em;text-wrap:pretty}
+.try,.ftext .try{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--accent-text);margin-top:2px}
+.try svg.i{width:18px;height:18px}
+.demo{display:grid;align-items:end;padding-bottom:30px;min-width:0}
+.demo > *{grid-area:1/1}
+.demo .photo{position:relative;margin:0;justify-self:start;width:min(430px,calc(100% - 226px));aspect-ratio:3/4;border-radius:30px;overflow:hidden;
+  background:#d9dee6;box-shadow:0 0 0 1px rgba(16,24,40,.05),0 34px 60px -30px rgba(16,24,40,.5)}
+.demo .photo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.demo .u-sheet{justify-self:end;width:370px;transform:translateY(30px);z-index:1}
+.demo.rev .photo{justify-self:end}
+.demo.rev .u-sheet{justify-self:start}
+.u-mt8{margin-top:8px}.u-mt12{margin-top:12px}
+.hs-spec{height:92px}
+.u-range .band i{background:linear-gradient(90deg,#2f7dff,#5a35e0)}
 
-/* ---------- masks ---------- */
-.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,96px);align-items:center}
-.split > *{min-width:0}
+/* Curves, right on the photo */
+.cv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-top:clamp(72px,9vw,112px)}
+.cv-head .ftext{max-width:620px}
+.cv{position:relative;margin-top:28px;border-radius:34px;overflow:hidden;aspect-ratio:2/1;background:#e8d3c8;
+  box-shadow:0 0 0 1px rgba(16,24,40,.05),0 40px 70px -40px rgba(16,24,40,.55)}
+.cv > canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cv-area{position:absolute;left:5%;right:5%;top:9%;bottom:15%}
+.cv-area svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cv-grid line{stroke:rgba(255,255,255,.26);stroke-width:1;vector-effect:non-scaling-stroke}
+.cv-grid line.diag{stroke:rgba(255,255,255,.42);stroke-dasharray:3 6}
+.cv-line{stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.45));transition:opacity .25s}
+.cv-pts{position:absolute;inset:0}
+.cv-pt{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--c,#fff);cursor:grab;touch-action:none;
+  box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 0 3px rgba(0,0,0,.22),0 3px 10px rgba(0,0,0,.4);transition:transform .2s}
+.cv-pt::before{content:"";position:absolute;inset:-14px;border-radius:50%}
+.cv-pt.end{width:14px;height:14px;margin:-7px 0 0 -7px}
+.cv-pt.on{transform:scale(1.3);cursor:grabbing}
+.cv-ui{position:absolute;left:20px;bottom:18px;display:flex;align-items:center;gap:10px}
+.cv-ui .u-gpill svg.ic{width:20px;height:20px;color:var(--accent)}
+.cv-hint{position:absolute;right:20px;bottom:24px;transition:opacity .4s}
+.cv.live .cv-hint{opacity:0}
+
+/* Masks */
+.gh{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s}
+.gh.show{opacity:1}
+.gh .ln{position:absolute;left:50%;top:0;height:var(--y,50%);width:2px;margin-left:-1px;background:rgba(255,255,255,.92);box-shadow:0 0 4px rgba(0,0,0,.25)}
+.gh .dash{position:absolute;left:30%;right:30%;top:var(--y,50%);border-top:1.5px dashed rgba(255,255,255,.92)}
+.gh .knob{position:absolute;left:50%;top:var(--y,50%);width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;
+  box-shadow:inset 0 0 0 2px #fff,0 2px 10px rgba(0,0,0,.35);background:rgba(255,255,255,.18);cursor:ns-resize;touch-action:none}
+.gh .knob::after{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff}
+.gh.show .knob{pointer-events:auto}
+.mk-toast{position:absolute;left:50%;top:16px;transform:translate(-50%,-8px);opacity:0;transition:opacity .3s,transform .3s;white-space:nowrap;pointer-events:none}
+.mk-toast.show{opacity:1;transform:translate(-50%,0)}
+.u-hist .cut{position:absolute;top:8%;height:52%;width:2px;margin-left:-1px;background:var(--accent);border-radius:1px}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.kinds span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent-text)}
+
+/* Pipeline */
+.pipe{position:relative;margin-top:clamp(48px,6vw,72px);border-radius:34px;background:#fff;padding:22px 0 30px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(16,24,40,.04),0 40px 70px -46px rgba(16,24,40,.45)}
+.pipe-top{display:flex;align-items:center;justify-content:space-between;padding:0 24px;margin-bottom:22px}
+.pipe-top .sp{width:44px}
+.pipe-top .u-btn{background:rgba(255,255,255,.9);box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 8px 22px -14px rgba(16,24,40,.4)}
+.pipe-row{display:flex;gap:16px;justify-content:safe center;padding:8px 24px 18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.pipe-row::-webkit-scrollbar{display:none}
+.pipe-row .u-pcard{--cw:158px;scroll-snap-align:center}
+.pipe-sheet{margin:8px auto 0;width:min(380px,calc(100% - 32px))}
+.pipe-note{margin:0 4px;font-size:15px;line-height:1.4;color:rgba(60,60,67,.62)}
+
+/* the rest of the layers */
+.rest-card{margin-top:clamp(72px,9vw,112px);background:var(--card);border-radius:var(--radius-l);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
+.rest-card .ftext{padding:30px}
+.rest-card h3{display:flex;align-items:center;gap:10px;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.025em}
+.rest-card h3 svg.i{color:var(--accent);width:.95em;height:.95em}
+.rest-card p{font-size:16px}
+.rest{display:flex;flex-wrap:wrap;gap:8px;padding:24px 28px}
+.rest span{display:inline-flex;align-items:center;gap:7px;background:var(--bg);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600}
+.rest svg.i{color:var(--accent)}
+.phone{position:relative;margin:0;aspect-ratio:1206/1900;max-width:100%;border-radius:32px;overflow:hidden;background:#dfe4ea;
+  box-shadow:0 0 0 1px rgba(16,24,40,.06),0 30px 60px -24px rgba(16,24,40,.45),0 12px 24px -12px rgba(16,24,40,.18)}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .print{margin:0;background:#fff;padding:12px 12px 14px;border-radius:6px;
   box-shadow:0 1px 0 rgba(0,0,0,.04),0 30px 60px -24px rgba(16,24,40,.45),0 12px 24px -12px rgba(16,24,40,.18)}
-.frame{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:2px;background:#dfe4ea}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease .35s}
-.frame img:first-child{opacity:1}
-.split .print{width:min(420px,100%);margin-left:auto;transform:rotate(1.6deg)}
-.chips{border:0;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;min-width:0}
-.chips legend{width:100%;font-size:14px;color:var(--ink-2);margin-bottom:10px;padding:0}
-.chip{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;
-  background:var(--card);border-radius:999px;padding:7px 16px 7px 8px;font-size:15px;font-weight:600;
-  box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,color .2s,transform .2s var(--ease)}
-.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chip:active{transform:scale(.96)}
-.chip:has(input:checked){background:var(--ink);color:#fff;box-shadow:none}
-.chip:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
-.chip .matte{width:22px;height:29px;border-radius:5px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
-.masks .frame img.ov{transition:none;animation:none}
-.masks:has(input[value=sky]:checked) img[data-k=sky],
-.masks:has(input[value=rock]:checked) img[data-k=rock],
-.masks:has(input[value=sea]:checked) img[data-k=sea]{opacity:1}
-.masks:has(input[value=sky]:checked) img.ov[data-o=sky],
-.masks:has(input[value=rock]:checked) img.ov[data-o=rock],
-.masks:has(input[value=sea]:checked) img.ov[data-o=sea]{animation:select 4.6s ease-in-out infinite}
-@keyframes select{0%{opacity:0}12%,46%{opacity:1}64%,100%{opacity:0}}
-.mpanel{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:14px;
-  background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:13px}
-.mpanel .mt{display:grid}
-.mpanel .mt img{grid-area:1/1;position:static;width:26px;height:34px;border-radius:5px;opacity:0;transition:opacity .3s}
-.mpanel b{display:grid;font-size:14px}
-.mpanel b span{grid-area:1/1;opacity:0;transition:opacity .3s}
-.masks:has(input[value=sky]:checked) .mpanel [data-m=sky],
-.masks:has(input[value=rock]:checked) .mpanel [data-m=rock],
-.masks:has(input[value=sea]:checked) .mpanel [data-m=sea]{opacity:1}
-.mpanel .fea{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--ink-2)}
-.mpanel .fea i{width:70px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent) 62%,rgba(0,0,0,.12) 0);position:relative}
-.mpanel .fea i::after{content:"";position:absolute;left:62%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.kinds span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent-text)}
 
 /* ---------- library + academy ---------- */
 .pair{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-top:clamp(56px,7vw,84px)}
@@ -318,12 +281,8 @@ section.block{padding-top:clamp(84px,11vw,140px)}
 .fan:hover .p1{transform:rotate(-11deg) translateX(-14px)}
 .fan:hover .p3{transform:rotate(12deg) translateX(14px)}
 .card.academy{justify-content:space-between}
-.lesson{position:relative;width:min(230px,80%);align-self:center;margin:22px 0 4px;padding:8px 8px 10px;transform:rotate(-2.5deg)}
-.lesson img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:2px}
-.lesson .bubble{position:absolute;left:18px;right:18px;bottom:44px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.35;color:var(--ink);box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
-.lesson .bubble b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);margin-bottom:3px}
-.lesson figcaption{font-size:12px;font-weight:600;color:var(--ink-2);padding-top:7px;text-align:center}
+.phone.sm{width:min(250px,78%);align-self:center;margin-top:22px;aspect-ratio:1206/1820;border-radius:26px}
+.phone.sm img{object-position:50% 0}
 
 /* promises */
 .promises{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
@@ -353,14 +312,20 @@ footer a:hover{color:#fff;text-decoration:underline}
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tile.pro{grid-column:1/-1;grid-row:auto;min-height:420px}
   .tile.adjust{grid-column:1/-1}
-  .kit{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .f-curves,.f-hsl,.f-stack,.f-rest{grid-column:1/-1;grid-row:auto}
-  .f-bw,.f-filters{grid-column:span 1}
-  .f-alchemy{grid-column:1/-1}
-  .split{grid-template-columns:1fr}
-  .split .print{margin:8px auto 0;width:min(400px,86vw)}
+  .feat{grid-template-columns:1fr;gap:28px}
+  .feat.rev{grid-template-columns:1fr}
+  .feat.rev .ftext{order:0}
+  .ftext{max-width:640px}
+  .demo{max-width:760px;width:100%;margin:0 auto}
+  .rest-card{grid-template-columns:1fr}
+  .rest-card .ftext{padding-bottom:0}
   .pair{grid-template-columns:1fr}
   .promises{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .demo{display:flex;flex-direction:column;align-items:center;padding-bottom:0}
+  .demo .photo{width:100%;max-width:440px;justify-self:auto}
+  .demo .u-sheet{width:100%;max-width:390px;transform:none;margin-top:-64px}
 }
 @media (max-width:560px){
   .stack{--w:156px;--gap:44px;--shift:-56px}
@@ -379,11 +344,15 @@ footer a:hover{color:#fff;text-decoration:underline}
   .tile.filters,.tile.alchemy{min-height:200px}
   .tile.filters p,.tile.alchemy p{font-size:14px}
   .tile.filters h3,.tile.alchemy h3{font-size:21px}
-  .kit{grid-template-columns:1fr}
-  .f-bw,.f-filters,.f-alchemy{grid-column:1/-1}
-  .f-curves .pic,.f-hsl .pic{min-height:360px}
-  .f .ftxt{padding:20px}
-  .strip img{width:46px}.strip figure.on img{width:70px}.strip{gap:7px}
+  .cv{aspect-ratio:1/1;border-radius:28px}
+  .cv-area{left:7%;right:7%;top:8%;bottom:22%}
+  .cv-ui{left:12px;bottom:12px}
+  .cv-ui .u-gpill{display:none}
+  .cv-hint{left:12px;right:auto;bottom:auto;top:12px}
+  .pipe{border-radius:28px;margin-left:calc(-1 * var(--gutter) + 8px);margin-right:calc(-1 * var(--gutter-r) + 8px)}
+  .pipe-row .u-pcard{--cw:142px}
+  .rest-card .ftext{padding:22px 22px 0}
+  .rest{padding:20px 22px 22px}
   .card{padding:24px}
   .fan{height:220px}
   .fan .print{width:106px}
@@ -399,10 +368,6 @@ footer a:hover{color:#fff;text-decoration:underline}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .track{flex-wrap:wrap;width:auto;justify-content:center;row-gap:8px}
   .track span[aria-hidden]{display:none}
-  .sweep .after{clip-path:inset(0 0 0 50%)}
-  .masks:has(input[value=sky]:checked) img.ov[data-o=sky],
-  .masks:has(input[value=rock]:checked) img.ov[data-o=rock],
-  .masks:has(input[value=sea]:checked) img.ov[data-o=sea]{opacity:.85}
 }
 </style>
 </head>
@@ -438,6 +403,20 @@ footer a:hover{color:#fff;text-decoration:underline}
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4M9.5 10.5l1.8 1.8 3.4-3.6"/></symbol>
   <symbol id="i-raw" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.5 18.5h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6-1.2A4.6 4.6 0 0 0 7.5 18.5z"/></symbol>
+  <symbol id="u-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="u-chev" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
+  <symbol id="u-chevd" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="u-chevl" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+  <symbol id="u-half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></symbol>
+  <symbol id="u-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.6" height="6.6" rx="1.6"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.6"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.6"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.6"/></symbol>
+  <symbol id="u-grad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12a8.5 8.5 0 0 0 17 0z" fill="currentColor"/></symbol>
+  <symbol id="u-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></symbol>
+  <symbol id="u-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="u-inter" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5.6"/><circle cx="15" cy="12" r="5.6"/><path d="M12 7.3a5.6 5.6 0 0 1 0 9.4 5.6 5.6 0 0 1 0-9.4z" fill="currentColor"/></symbol>
+  <symbol id="u-base" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5"/><path d="M8.5 15.5h7"/></symbol>
+  <symbol id="u-eyeoff" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></symbol>
+  <symbol id="u-hand" viewBox="0 0 24 24"><path d="M9 11.5V5.2a1.6 1.6 0 0 1 3.2 0v5.3M12.2 10V8.6a1.6 1.6 0 0 1 3.2 0v2M15.4 10.4a1.6 1.6 0 0 1 3.1.5v3.4a6.2 6.2 0 0 1-6.2 6.2h-.6a6 6 0 0 1-4.6-2.2L4.6 15a1.6 1.6 0 0 1 2.4-2.1L9 14.6"/></symbol>
+  <symbol id="u-pm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12M7.5 10h4M9.5 8v4M13 15.5h4"/></symbol>
 </svg>
 <a class="skip" href="#get">Skip to download</a>
 
@@ -467,23 +446,14 @@ footer a:hover{color:#fff;text-decoration:underline}
       </div>
     </div>
 
-    <div class="stage rise d4" role="img" aria-label="A night city photo taken apart into its layers: the photo, a luminosity mask, a Hue and Saturation layer and a Curves layer, which then fold back into the graded result.">
+    <div class="stage rise d4" data-demo="hero" data-src="assets/ph-hero.webp" tabindex="0" role="img" aria-label="A city at dusk taken apart into its layers: the photo, a Curves layer, a Hue and Saturation layer through a gradient mask that turns the sky violet, and a Color Balance layer through a luminosity mask that turns the lights pink. Folded flat, the layers are the graded photo.">
       <div class="stack">
-        <div class="plate p0" style="--i:0"><div class="skin"><img src="assets/hero-before.webp" alt="" width="600" height="800"></div><span class="tag"><svg class="i"><use href="#i-photo"/></svg><span class="lg">Your photo</span><span class="sm">Photo</span></span></div>
-        <div class="plate p2" style="--i:1"><div class="skin"><img src="assets/hero-mask.webp" alt="" width="600" height="800"></div><span class="tag"><svg class="i"><use href="#i-mask"/></svg><span class="lg">Mask · Luminosity</span><span class="sm">Mask</span></span></div>
-        <div class="plate p3" style="--i:2"><div class="skin"></div><span class="tag"><svg class="i"><use href="#i-hue"/></svg><span class="lg">Hue &amp; Saturation</span><span class="sm">Hue &amp; Sat</span></span></div>
-        <div class="plate p1" style="--i:3">
-          <div class="skin"><svg viewBox="0 0 300 400" aria-hidden="true">
-            <g stroke="rgba(255,255,255,.3)" stroke-width="1"><path d="M75 30v340M150 30v340M225 30v340M30 107.5h240M30 185h240M30 262.5h240"/></g>
-            <rect x="30" y="30" width="240" height="310" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
-            <path class="c" d="M30 340 C 110 340, 120 220, 150 185 S 200 30, 270 30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="96" cy="300" r="9" fill="#0974FF" stroke="#fff" stroke-width="3"/><circle cx="150" cy="185" r="9" fill="#0974FF" stroke="#fff" stroke-width="3"/><circle cx="210" cy="72" r="9" fill="#0974FF" stroke="#fff" stroke-width="3"/>
-          </svg></div>
-          <span class="tag"><svg class="i"><use href="#i-curves"/></svg>Curves</span>
-        </div>
-        <div class="plate p4" style="--i:4"><div class="skin"><img src="assets/hero-after.webp" alt="" width="600" height="800"></div></div>
+        <div class="plate p0" style="--i:0"><div class="skin"><img src="assets/ph-hero.webp" alt="" width="720" height="960"><canvas></canvas></div><span class="tag"><svg class="i"><use href="#i-photo"/></svg><span class="lg">Your photo</span><span class="sm">Photo</span></span></div>
+        <div class="plate p1" style="--i:1"><div class="skin"><canvas></canvas></div><span class="tag"><svg class="i"><use href="#i-curves"/></svg>Curves</span></div>
+        <div class="plate p2" style="--i:2"><div class="skin"><canvas></canvas></div><span class="tag"><svg class="i"><use href="#i-hue"/></svg><span class="lg">Hue &amp; Saturation<small>Gradient mask on the sky</small></span><span class="sm">Hue &amp; Sat</span></span></div>
+        <div class="plate p3" style="--i:3"><div class="skin"><canvas></canvas></div><span class="tag"><svg class="i"><use href="#i-balance"/></svg><span class="lg">Color Balance<small>Luminosity mask on the lights</small></span><span class="sm">Color Balance</span></span></div>
       </div>
-      <p class="stage-cap"><span class="c1">Three layers over your photo, none of them baked in</span><span class="c2">Folded together: the graded photo</span></p>
+      <p class="stage-cap"><span class="cc"><span class="c1">Three layers over your photo, none of them baked in</span><span class="c2">Folded flat: the graded photo</span></span><span class="hint"><span class="m">Hover to take it apart, click to fold it</span><span class="t">Drag sideways to take it apart</span></span></p>
     </div>
 
     <div class="ribbon" role="region" aria-label="The 22 adjustment layers">
@@ -533,151 +503,183 @@ footer a:hover{color:#fff;text-decoration:underline}
     </div>
   </section>
 
-  <!-- The toolkit -->
+  <!-- The toolkit: every edit below is computed live on this page from a plain photo (assets/demos.js) -->
   <section class="block">
     <div class="wrap">
       <div class="head center">
         <p class="eyebrow blue">The toolkit</p>
         <h2>The tools you'd reach for on a desktop.</h2>
         <p>Every one of them is a layer you can reopen, retune or switch off. The photo underneath is never touched.</p>
+        <p class="live">Everything below is live. Go ahead and drag.</p>
       </div>
-      <div class="kit">
-        <article class="f f-curves">
-          <div class="pic sweep">
-            <img src="assets/curves-before.webp" alt="A misty lake with a moored boat, flat and grey" loading="lazy" width="720" height="960">
-            <img class="after" src="assets/curves-after.webp" alt="The same photo after a Curves layer: deeper blacks, brighter mist" loading="lazy" width="720" height="960">
-            <i class="line" aria-hidden="true"></i>
-            <span class="ba l">Before</span><span class="ba r">Curves</span>
-            <div class="curve-card" aria-hidden="true">
-              <svg viewBox="0 0 200 200">
-                <g stroke="rgba(255,255,255,.16)"><path d="M50 15v170M100 15v170M150 15v170M15 50h170M15 100h170M15 150h170"/></g>
-                <path d="M15 185 C 70 185, 75 120, 100 100 S 130 15, 185 15" fill="none" stroke="#fff" stroke-width="3.5"/>
-                <path d="M15 185 C 65 180, 82 125, 104 104 S 140 20, 185 18" fill="none" stroke="#FF5A5A" stroke-width="1.6" opacity=".8"/>
-                <path d="M15 185 C 75 190, 70 118, 97 98 S 125 12, 185 13" fill="none" stroke="#3DA9FF" stroke-width="1.6" opacity=".8"/>
-                <circle cx="62" cy="160" r="6.5" fill="#0974FF" stroke="#fff" stroke-width="2.5"/><circle cx="100" cy="100" r="6.5" fill="#0974FF" stroke="#fff" stroke-width="2.5"/><circle cx="142" cy="40" r="6.5" fill="#0974FF" stroke="#fff" stroke-width="2.5"/>
-              </svg>
+
+      <div class="cv-head">
+        <div class="ftext">
+          <h3>Curves</h3>
+          <p>Bend the tones point by point, on the whole photo or one channel at a time. Pull the shadows down and the valley gets its depth back; lift the blue channel and the morning turns cool.</p>
+        </div>
+        <p class="try"><svg class="i"><use href="#u-hand"/></svg>Drag a point on the photo, or pick a channel.</p>
+      </div>
+      <div class="cv" data-demo="curves" data-src="assets/ph-balloons.webp">
+        <canvas role="img" aria-label="Hot air balloons over a misty valley at sunrise, toned live by the curve drawn over the photo."></canvas>
+        <div class="cv-area">
+          <svg class="cv-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="25" y1="0" x2="25" y2="100"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="75" y1="0" x2="75" y2="100"/><line x1="0" y1="25" x2="100" y2="25"/><line x1="0" y1="50" x2="100" y2="50"/><line x1="0" y1="75" x2="100" y2="75"/><line class="diag" x1="0" y1="100" x2="100" y2="0"/></svg>
+          <div class="cv-pts"></div>
+        </div>
+        <div class="cv-ui u">
+          <span class="u-gpill"><svg class="ic"><use href="#i-curves"/></svg>Curves</span>
+          <div class="u-caps glass" role="group" aria-label="Channel"><b role="button" tabindex="0" aria-label="RGB"><i class="u-dot rainbow"></i></b><b role="button" tabindex="0" aria-label="Red"><i class="u-dot" style="--c:#F5473B"></i></b><b role="button" tabindex="0" aria-label="Green"><i class="u-dot" style="--c:#00C74C"></i></b><b role="button" tabindex="0" aria-label="Blue"><i class="u-dot" style="--c:#0974FF"></i></b></div>
+        </div>
+        <span class="u u-toast cv-hint"><svg class="ic"><use href="#u-hand"/></svg>Drag a point</span>
+      </div>
+      <div class="feat">
+        <div class="ftext">
+          <h3>Hue &amp; Saturation</h3>
+          <p>Move one color, and only that one. With the blues picked, the door turns teal or violet while the bougainvillea stays exactly as it was. The strip above the controls shows where every color in the photo sits.</p>
+          <p class="try"><svg class="i"><use href="#u-hand"/></svg>Drag the lens along the Hue strip.</p>
+        </div>
+        <div class="demo" data-demo="hsl" data-src="assets/ph-door.webp">
+          <figure class="photo"><canvas role="img" aria-label="A whitewashed house with red bougainvillea and a blue door. The door changes color as the Hue moves."></canvas></figure>
+          <div class="u u-sheet">
+            <i class="u-grab"></i>
+            <div class="u-trow"><span class="u-title">Hue &amp; Saturation</span><span class="u-btn round" aria-hidden="true"><svg class="ic"><use href="#u-half"/></svg></span></div>
+            <div class="u-chips" style="justify-content:space-between">
+              <div class="u-caps hs-caps" role="group" aria-label="Range"><b data-r="all" role="button" tabindex="0" aria-label="All colors"><i class="u-dot rainbow"></i></b><b data-r="range" class="on" role="button" tabindex="0" aria-label="Blues"><i class="u-dot range"></i></b><b aria-hidden="true"><svg class="ic"><use href="#u-plus"/></svg></b></div>
+              <span class="u-btn dim" aria-hidden="true">Colorize</span>
             </div>
+            <div class="u-pic hs-spec u-mt12"><canvas></canvas></div>
+            <div class="u-strip u-mt8"><span class="lab">HUE</span><i class="u-lens"></i><span class="val">0°</span></div>
+            <div class="u-pair u-mt8"><div class="u-sl" data-k="sat"></div><div class="u-sl" data-k="light"></div></div>
+            <div class="u-range u-mt12"><span class="band"><i></i><span></span></span><span class="u-btn" aria-hidden="true">Range<svg class="ic" style="width:16px;height:16px"><use href="#u-chev"/></svg></span></div>
+            <div class="u-seg" aria-hidden="true"><b class="on">Adjust</b><b>Blend</b><b>Mask</b></div>
           </div>
-          <div class="ftxt">
-            <h3><svg class="i"><use href="#i-curves"/></svg>Curves</h3>
-            <p>Bend the tones point by point, on the whole image or one channel at a time, while the full photo answers every move.</p>
-          </div>
-        </article>
-        <article class="f f-hsl">
-          <div class="pic">
-            <img src="assets/hsl-0.webp" alt="A white street with a blue door and red flowers" loading="lazy" width="600" height="800">
-            <img class="h1" src="assets/hsl-1.webp" alt="" loading="lazy" width="600" height="800">
-            <img class="h2" src="assets/hsl-2.webp" alt="" loading="lazy" width="600" height="800">
-            <div class="bands" aria-hidden="true"><i style="--c:#E5484D"></i><i style="--c:#F28C28"></i><i style="--c:#F5D547"></i><i style="--c:#46B85A"></i><i style="--c:#33C2C9"></i><i class="on" style="--c:#2F6BFF"></i><i style="--c:#8A5CF6"></i><i style="--c:#E04AB3"></i></div>
-          </div>
-          <div class="ftxt">
-            <h3><svg class="i"><use href="#i-hue"/></svg>Hue &amp; Saturation</h3>
-            <p>Pick one color and move only that. The door changes; the flowers stay red.</p>
-          </div>
-        </article>
-        <article class="f f-bw">
-          <div class="pic sweep">
-            <img src="assets/bw-color.webp" alt="A red convertible on a seaside promenade" loading="lazy" width="720" height="960">
-            <img class="after" src="assets/bw-mono.webp" alt="The same photo in black and white" loading="lazy" width="720" height="960">
-            <i class="line" aria-hidden="true"></i>
-            <div class="chan" aria-hidden="true"><i style="--c:#E5484D;--v:28%"></i><i style="--c:#F5D547;--v:70%"></i><i style="--c:#46B85A;--v:55%"></i><i style="--c:#33C2C9;--v:40%"></i><i style="--c:#2F6BFF;--v:22%"></i><i style="--c:#E04AB3;--v:50%"></i></div>
-          </div>
-          <div class="ftxt">
-            <h3><svg class="i"><use href="#i-bw"/></svg>Black &amp; White</h3>
-            <p>Six color channels decide how each color turns to gray. Dark sky, bright car.</p>
-          </div>
-        </article>
-        <article class="f f-filters">
-          <div class="pic">
-            <div class="strip" aria-hidden="true">
-              <figure><img src="assets/look-original.webp" alt="" loading="lazy" width="600" height="800">Original</figure>
-              <figure><img src="assets/look-film.webp" alt="" loading="lazy" width="600" height="800">Film</figure>
-              <figure class="on"><img src="assets/look-golden.webp" alt="" loading="lazy" width="600" height="800">Golden</figure>
-              <figure><img src="assets/look-mono.webp" alt="" loading="lazy" width="600" height="800">Mono</figure>
+        </div>
+      </div>
+
+      <div class="feat rev">
+        <div class="ftext">
+          <h3>Black &amp; White</h3>
+          <p>Six colors, six say in the gray. Raise the reds and the car glows under a near-black sky; raise the blues and the sky lights up behind a dark car. Same photo, your call.</p>
+          <p class="try"><svg class="i"><use href="#u-hand"/></svg>Drag a square up or down.</p>
+        </div>
+        <div class="demo rev" data-demo="bw" data-src="assets/ph-car.webp">
+          <figure class="photo"><canvas role="img" aria-label="A red convertible on a palm-lined promenade, in black and white. The car and the sky trade brightness as the color controls move."></canvas></figure>
+          <div class="u u-sheet">
+            <i class="u-grab"></i>
+            <div class="u-trow"><span class="u-title">Black &amp; White</span><span class="u-btn round" aria-hidden="true"><svg class="ic"><use href="#u-grid"/></svg></span></div>
+            <div class="u-chips" aria-hidden="true"><span class="u-btn sm"><i class="u-dot sm" style="--c:#000"></i>Tint</span></div>
+            <div class="u-sq u-mt12">
+              <div style="--c:#FF3B30"><b></b><i></i><em></em></div>
+              <div style="--c:#FFCC00"><b></b><i></i><em></em></div>
+              <div style="--c:#34C759"><b></b><i></i><em></em></div>
+              <div style="--c:#32ADE6"><b></b><i></i><em></em></div>
+              <div style="--c:#0A84FF"><b></b><i></i><em></em></div>
+              <div style="--c:#BF5AF2"><b></b><i></i><em></em></div>
             </div>
+            <div class="u-rainbow"></div>
+            <div class="u-names" aria-hidden="true"><span>Red</span><span>Yel</span><span>Grn</span><span>Cyn</span><span>Blu</span><span>Mag</span></div>
+            <div class="u-seg" aria-hidden="true"><b class="on">Adjust</b><b>Blend</b><b>Mask</b></div>
           </div>
-          <div class="ftxt">
-            <h3><svg class="i"><use href="#i-filters"/></svg>Filters &amp; LUTs</h3>
-            <p>Film and cinema looks with an intensity dial. Bring your own .cube and .3dl.</p>
+        </div>
+      </div>
+
+      <div class="feat">
+        <div class="ftext">
+          <h3>Blend modes and channels</h3>
+          <p>26 blend modes on every layer, with opacity and Blend If. Then the part desktop editors hide in a menu: switch a channel off and the layer only touches the others. Here a Color Fill gradient, warm at the top and teal at the bottom, lies over a sunset cove with Red switched off: the sky turns gold and the sea stays turquoise.</p>
+          <p class="try"><svg class="i"><use href="#u-hand"/></svg>Spin the wheel, then tap R, G or B.</p>
+        </div>
+        <div class="demo" data-demo="blend" data-src="assets/ph-cove.webp" data-mode="softLight" data-ch="011">
+          <figure class="photo"><canvas role="img" aria-label="A cove with a sailboat at sunset under a Color Fill gradient layer from amber to teal, blended with the mode and channels picked in the panel."></canvas></figure>
+          <div class="u u-sheet">
+            <i class="u-grab"></i>
+            <div class="u-trow"><span class="u-title">Blend</span><span class="u-btn" aria-hidden="true">Blend If<svg class="ic" style="width:16px;height:16px"><use href="#u-chev"/></svg></span></div>
+            <div class="u-chan" role="group" aria-label="Channels"><b style="--c:#F5473B" aria-label="Red channel">R</b><b style="--c:#00C74C" aria-label="Green channel">G</b><b style="--c:#0974FF" aria-label="Blue channel">B</b></div>
+            <div class="u-wheel"></div>
+            <p class="u-cap" aria-live="polite"></p>
+            <div class="u-sl" data-k="op"></div>
+            <div class="u-seg" aria-hidden="true"><b>Adjust</b><b class="on">Blend</b><b>Mask</b></div>
           </div>
-        </article>
-        <article class="f f-alchemy">
-          <div class="pic">
-            <div class="pad" aria-hidden="true">
-              <div class="q"><img src="assets/style-riviera.webp" alt="" loading="lazy" width="720" height="960"><span>Riviera Film</span></div>
-              <div class="q"><img src="assets/style-neon.webp" alt="" loading="lazy" width="720" height="960"><span>Neon Nights</span></div>
-              <div class="q"><img src="assets/bw-color.webp" alt="" loading="lazy" width="720" height="960"><span>Original</span></div>
-              <div class="q"><img src="assets/style-pastel.webp" alt="" loading="lazy" width="720" height="960"><span>Candy Pastel</span></div>
-              <i class="cross"></i><i class="puck"></i>
-            </div>
-          </div>
-          <div class="ftxt">
-            <h3><svg class="i"><use href="#i-flask"/></svg>Alchemy</h3>
-            <p>Drag across a pad to blend styles, then bottle the mix as a Look of your own.</p>
-          </div>
-        </article>
-        <article class="f f-stack">
-          <div class="pic">
-            <div class="layers" aria-hidden="true">
-              <div class="lrow sel"><span class="th"><svg class="i"><use href="#i-hue"/></svg></span><span><b>Hue &amp; Saturation</b><small>Soft Light · 80%</small></span><svg class="i eye"><use href="#i-eye"/></svg></div>
-              <div class="lrow"><span class="th"><svg class="i"><use href="#i-curves"/></svg></span><span><b>Curves</b><small>Normal · 100% · Mask</small></span><svg class="i eye"><use href="#i-eye"/></svg></div>
-              <div class="lrow"><span class="th"><svg class="i"><use href="#i-levels"/></svg></span><span><b>Levels</b><small>Blend If · Shadows</small></span><svg class="i eye"><use href="#i-eye"/></svg></div>
-              <div class="lrow"><img class="th" src="assets/hero-before.webp" alt="" loading="lazy" width="600" height="800"><span><b>Photo</b><small>Never touched</small></span></div>
-            </div>
-          </div>
-          <div class="ftxt">
-            <h3><svg class="i"><use href="#i-layers"/></svg>A real layer stack</h3>
-            <p>26 blend modes, opacity, folders and Blend If. Reorder, hide or retune any layer next week.</p>
-          </div>
-        </article>
-        <article class="f f-rest">
-          <div class="pic">
-            <div class="rest" aria-hidden="true">
-              <span><svg class="i"><use href="#i-levels"/></svg>Levels</span><span><svg class="i"><use href="#i-balance"/></svg>Color Balance</span><span><svg class="i"><use href="#i-dropper"/></svg>Selective Color</span><span><svg class="i"><use href="#i-mixer"/></svg>Channel Mixer</span><span><svg class="i"><use href="#i-wb"/></svg>White Balance</span><span><svg class="i"><use href="#i-tone"/></svg>Tone</span><span><svg class="i"><use href="#i-gradmap"/></svg>Gradient Map</span><span><svg class="i"><use href="#i-detail"/></svg>Detail</span><span><svg class="i"><use href="#i-vignette"/></svg>Vignette</span><span><svg class="i"><use href="#i-grain"/></svg>Grain</span>
-            </div>
-          </div>
-          <div class="ftxt">
-            <h3><svg class="i"><use href="#i-detail"/></svg>And the rest</h3>
-            <p>Twenty-two adjustment layers in all, each with its own panel, presets and reset.</p>
-          </div>
-        </article>
+        </div>
+      </div>
+
+      <div class="rest-card">
+        <div class="ftext">
+          <h3><svg class="i"><use href="#i-detail"/></svg>And the rest</h3>
+          <p>Twenty-two adjustment layers in all, each with its own panel, presets and reset. Plus Filters, your own .cube and .3dl LUTs, and Alchemy.</p>
+        </div>
+        <div class="rest">
+          <span><svg class="i"><use href="#i-exposure"/></svg>Exposure</span><span><svg class="i"><use href="#i-levels"/></svg>Levels</span><span><svg class="i"><use href="#i-tone"/></svg>Tone</span><span><svg class="i"><use href="#i-balance"/></svg>Color Balance</span><span><svg class="i"><use href="#i-dropper"/></svg>Selective Color</span><span><svg class="i"><use href="#i-mixer"/></svg>Channel Mixer</span><span><svg class="i"><use href="#i-wb"/></svg>White Balance</span><span><svg class="i"><use href="#i-vibrance"/></svg>Vibrance</span><span><svg class="i"><use href="#i-gradmap"/></svg>Gradient Map</span><span><svg class="i"><use href="#i-detail"/></svg>Detail</span><span><svg class="i"><use href="#i-lens"/></svg>Lens</span><span><svg class="i"><use href="#i-vignette"/></svg>Vignette</span><span><svg class="i"><use href="#i-grain"/></svg>Grain</span><span><svg class="i"><use href="#i-fill"/></svg>Color Fill</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Masks -->
+  <!-- Masks: an Exposure layer on the sky through two masks, as in the app -->
   <section class="block">
-    <div class="wrap split masks">
-      <div>
-        <div class="head">
+    <div class="wrap">
+      <div class="feat rev" style="margin-top:0">
+        <div class="ftext">
           <p class="eyebrow blue">Masks</p>
           <h2>Touch only what needs touching.</h2>
-          <p>Select the sky, the rocks or the sea, then grade just that. Let the app find the subject and the depth, or brush the mask by hand.</p>
+          <p>An Exposure layer darkens the sky through two masks: a Gradient from the top, intersected with a Luminosity mask that keeps the bright clouds. The rocks never notice. While you edit a mask, red shows where the layer doesn't apply.</p>
+          <div class="kinds" aria-label="Five kinds of mask"><span>Subject</span><span>Depth</span><span>Gradient</span><span>Brush</span><span>Luminosity</span></div>
+          <p class="try"><svg class="i"><use href="#u-hand"/></svg>Tap a mask to edit it, or its eye to switch it off.</p>
         </div>
-        <fieldset class="chips">
-          <legend>Pick a mask:</legend>
-          <label class="chip"><input type="radio" name="mask" value="sky" checked><img class="matte" src="assets/sel-sky-matte.webp" alt="" width="90" height="120">Sky</label>
-          <label class="chip"><input type="radio" name="mask" value="rock"><img class="matte" src="assets/sel-rock-matte.webp" alt="" width="90" height="120">Rocks</label>
-          <label class="chip"><input type="radio" name="mask" value="sea"><img class="matte" src="assets/sel-sea-matte.webp" alt="" width="90" height="120">Sea</label>
-        </fieldset>
-        <div class="kinds" aria-label="Five kinds of mask"><span>Subject</span><span>Depth</span><span>Gradient</span><span>Brush</span><span>Luminosity</span></div>
-      </div>
-      <figure class="print">
-        <div class="frame">
-          <img src="assets/sel-base.webp" alt="Sea stacks under a big summer cloud" width="720" height="960" loading="lazy">
-          <img data-k="sky" src="assets/sel-sky-edit.webp" alt="The same photo with only the sky darkened" width="720" height="960" loading="lazy">
-          <img data-k="rock" src="assets/sel-rock-edit.webp" alt="The same photo with only the rocks warmed" width="720" height="960" loading="lazy">
-          <img data-k="sea" src="assets/sel-sea-edit.webp" alt="The same photo with only the sea made deeper" width="720" height="960" loading="lazy">
-          <img class="ov" data-o="sky" src="assets/sel-sky-ov.webp" alt="" width="720" height="960" loading="lazy">
-          <img class="ov" data-o="rock" src="assets/sel-rock-ov.webp" alt="" width="720" height="960" loading="lazy">
-          <img class="ov" data-o="sea" src="assets/sel-sea-ov.webp" alt="" width="720" height="960" loading="lazy">
-          <div class="mpanel" aria-hidden="true">
-            <span class="mt"><img data-m="sky" src="assets/sel-sky-matte.webp" alt="" width="90" height="120"><img data-m="rock" src="assets/sel-rock-matte.webp" alt="" width="90" height="120"><img data-m="sea" src="assets/sel-sea-matte.webp" alt="" width="90" height="120"></span>
-            <b><span data-m="sky">Mask · Sky</span><span data-m="rock">Mask · Rocks</span><span data-m="sea">Mask · Sea</span></b>
-            <span class="fea">Feather <i></i></span>
+        <div class="demo rev" data-demo="masks" data-src="assets/ph-coast.webp">
+          <figure class="photo">
+            <canvas role="img" aria-label="Sea stacks under big clouds. An Exposure layer darkens only the sky."></canvas>
+            <div class="gh" aria-hidden="true"><i class="ln"></i><i class="dash"></i><i class="knob"></i></div>
+            <span class="u u-toast mk-toast"><svg class="ic"><use href="#u-half"/></svg>Red is where this layer doesn't apply.</span>
+          </figure>
+          <div class="u u-sheet">
+            <i class="u-grab"></i>
+            <div class="mk-list">
+              <div class="u-trow"><span class="u-title">Masks</span><span class="u-btn round acc" aria-hidden="true"><svg class="ic"><use href="#u-plus"/></svg></span></div>
+              <div class="u-group">
+                <div class="u-row" data-m="g" role="button" tabindex="0" aria-label="Edit the Gradient mask"><span class="u-tile"><svg class="ic"><use href="#u-grad"/></svg></span><span class="t"><b>Gradient</b><small><svg class="ic"><use href="#u-base"/></svg>Base</small></span><span class="u-eye" role="button" tabindex="0" aria-label="Show the Gradient mask"><svg class="ic"><use href="#i-eye"/></svg></span></div>
+                <div class="u-row" data-m="l" role="button" tabindex="0" aria-label="Edit the Luminosity mask"><span class="u-tile"><svg class="ic"><use href="#u-sun"/></svg></span><span class="t"><b>Luminosity</b><small><svg class="ic"><use href="#u-inter"/></svg>Intersect</small></span><span class="u-eye" role="button" tabindex="0" aria-label="Show the Luminosity mask"><svg class="ic"><use href="#i-eye"/></svg></span></div>
+              </div>
+            </div>
+            <div class="mk-g" hidden>
+              <div class="u-trow"><span class="u-title u-back mk-back" role="button" tabindex="0"><svg class="ic"><use href="#u-chevl"/></svg>Gradient</span><span class="u-btn round on mk-ov" role="button" tabindex="0" aria-label="Show where the layer doesn't apply"><svg class="ic"><use href="#u-half"/></svg></span></div>
+              <div class="u-chips" aria-hidden="true"><span class="u-btn sm">Linear<svg class="ic"><use href="#u-chevd"/></svg></span><span class="u-btn sm dim">Invert</span><span class="u-btn sm">Reset</span></div>
+              <div class="u-pair u-mt12"><div class="u-sl" data-k="fe"></div><div class="u-sl" data-k="gop"></div></div>
+            </div>
+            <div class="mk-l" hidden>
+              <div class="u-trow"><span class="u-title u-back mk-back" role="button" tabindex="0"><svg class="ic"><use href="#u-chevl"/></svg>Luminosity</span><span class="u-btn round on mk-ov" role="button" tabindex="0" aria-label="Show where the layer doesn't apply"><svg class="ic"><use href="#u-half"/></svg></span></div>
+              <div class="u-chips" aria-hidden="true"><span class="u-btn sm"><svg class="ic"><use href="#u-inter"/></svg>Intersect<svg class="ic"><use href="#u-chevd"/></svg></span><span class="u-btn sm dim">Invert</span></div>
+              <div class="u-hist u-mt12"><canvas></canvas><i class="cut"></i><span class="u-hand lo" style="left:8px"><b>106</b></span><span class="u-hand" style="right:8px" aria-hidden="true"><b>255</b></span></div>
+              <div class="u-ends" aria-hidden="true"><span>Low</span><span>High</span></div>
+              <div class="u-pair"><div class="u-sl" data-k="fall"></div><div class="u-sl" data-k="lop"></div></div>
+            </div>
+            <div class="u-seg" aria-hidden="true"><b>Adjust</b><b>Blend</b><b class="on">Mask</b></div>
           </div>
         </div>
-      </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pipeline: the photo after every layer -->
+  <section class="block">
+    <div class="wrap">
+      <div class="head center">
+        <p class="eyebrow blue">Pipeline</p>
+        <h2>Edit between layers.<br>Watch the whole chain follow.</h2>
+        <p>Pipeline lays your photo out after every layer, one card each. Change a layer in the middle and every card after it updates at once, so you see where each step takes the photo.</p>
+        <p class="try"><svg class="i"><use href="#u-hand"/></svg>Pick a card, then drag its slider.</p>
+      </div>
+      <div class="pipe" data-demo="pipeline" data-src="assets/ph-pipe.webp" data-sel="2">
+        <div class="pipe-top u"><span class="u-btn round acc" aria-hidden="true"><svg class="ic"><use href="#u-x"/></svg></span><span class="u-gpill">Pipeline <span class="pipe-count">3 / 6</span></span><span class="sp"></span></div>
+        <div class="pipe-row u" role="group" aria-label="The photo after each layer"></div>
+        <div class="u u-sheet pipe-sheet">
+          <i class="u-grab"></i>
+          <div class="u-trow"><span class="u-title">White Balance</span></div>
+          <div class="u-sl" data-k="v"></div>
+          <p class="pipe-note" hidden>The photo as it came in. Every card after it starts from here.</p>
+          <div class="u-seg" aria-hidden="true"><b class="on">Adjust</b><b>Blend</b><b>Mask</b></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -704,11 +706,7 @@ footer a:hover{color:#fff;text-decoration:underline}
             <h3>Academy</h3>
             <p>Short lessons on real photos, with the tools right there. Learn why a move works, not just where to tap.</p>
           </div>
-          <figure class="print lesson">
-            <img src="assets/lesson-tour.webp" alt="Gondolas on a Venice canal at dusk" loading="lazy" width="600" height="800">
-            <div class="bubble"><b>Find your way around</b>Your photo is never touched. Every edit is a layer on top of it.</div>
-            <figcaption>3 min · Basics</figcaption>
-          </figure>
+          <figure class="phone sm"><img src="assets/ui-academy.webp" alt="The Academy tab: Find Your Way Around up next, then the Getting Started and Light and Tone lessons with their minutes." loading="lazy" width="720" height="1476"></figure>
         </article>
       </div>
       <div class="promises">
