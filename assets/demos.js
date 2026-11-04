@@ -413,7 +413,7 @@ function curvesDemo(box) {
   }
   function bind(el, i) {
     drag(el, {
-      start: function () { idle.stop(); box.classList.add('live'); el.classList.add('on'); },
+      start: function () { idle.stop(); box.classList.add('cv-on'); el.classList.add('on'); },
       move: function (dx, dy, e) {
         var r = area.getBoundingClientRect(), pts = P[act];
         var x = c01((e.clientX - r.left) / r.width), y = c01(1 - (e.clientY - r.top) / r.height);

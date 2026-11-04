@@ -1,6 +1,8 @@
 /* True Color app controls, redrawn for the web at the app's own sizes (1 pt = 1 px).
    Shared by the landing (index.html) and the social posts (truecolor_bento).
    Every class starts with u- so nothing clashes with the page's own styles. */
+/* the hidden attribute wins over the display of any control below (a hidden .u-sl is display:flex otherwise) */
+.u [hidden],.u[hidden]{display:none!important}
 .u{--u-acc:#0974FF;--u-ink:#000;--u-ink2:rgba(60,60,67,.62);--u-ink3:rgba(60,60,67,.32);
   --u-fill:rgba(118,118,128,.12);--u-fill2:rgba(118,118,128,.2);--u-line:rgba(0,0,0,.08);
   --u-glass:rgba(250,251,252,.84);--u-tint:rgba(9,116,255,.26);
