@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 12,
+  "version": 13,
   "categories": [
     {
       "id": "basics",
@@ -169,6 +169,135 @@
         }
       ],
       "minBuild": 22
+    },
+    {
+      "id": "editor-tour",
+      "title": "Find Your Way Around",
+      "subtitle": "Layers, controls and the menu",
+      "pitch": "Layers in a stack, a panel for the one you picked, and one menu. The whole Pro Editor in a pass.",
+      "outcomes": [
+        "Hide a layer and bring it back",
+        "Find a layer's Adjust, Blend and Mask",
+        "Find Hide Edits, the histogram, Undo and Crop"
+      ],
+      "icon": "map",
+      "minutes": 3,
+      "order": 10,
+      "category": "basics",
+      "priority": 90,
+      "photo": "lesson-editor-tour-3",
+      "photoExtension": "jpg",
+      "photoURL": "https://gettruecolor.com/media/lesson-editor-tour-3.jpg",
+      "mode": "hands_on",
+      "stack": [
+        {
+          "id": "A0000000-0000-4000-8000-000000000101",
+          "name": "Exposure",
+          "visible": true,
+          "locked": false,
+          "clipped": false,
+          "opacity": 1,
+          "blend": 0,
+          "channels": {
+            "r": true,
+            "g": true,
+            "b": true
+          },
+          "content": {
+            "exposure": {
+              "_0": {
+                "value": 0.55
+              },
+              "_1": {
+                "value": 0.5
+              },
+              "_2": {
+                "value": 0.5
+              }
+            }
+          }
+        },
+        {
+          "id": "A0000000-0000-4000-8000-000000000102",
+          "name": "Image",
+          "visible": true,
+          "locked": false,
+          "clipped": false,
+          "opacity": 1,
+          "blend": 0,
+          "channels": {
+            "r": true,
+            "g": true,
+            "b": true
+          },
+          "content": {
+            "image": {}
+          }
+        }
+      ],
+      "steps": [
+        {
+          "text": "Your photo is never touched. Every edit is a [[layer]] on top of it.",
+          "focus": "photo"
+        },
+        {
+          "text": "Open Layers and tap the eye beside Exposure: that edit stops showing.",
+          "anchor": "layers_button",
+          "goal": {
+            "did": "toggled_visibility",
+            "kind": "exposure"
+          }
+        },
+        {
+          "text": "Show it again. Tap its name and close Layers: its panel opens.",
+          "anchor": "layers_button",
+          "goal": {
+            "did": "selected_layer",
+            "kind": "exposure"
+          }
+        },
+        {
+          "text": "Adjust holds its controls, Blend how it mixes, Mask where it works.",
+          "anchor": "chip_bar"
+        },
+        {
+          "text": "Open the dots menu: Hide Edits, Pipeline, Save as Look and more.",
+          "anchor": "more_menu",
+          "goal": "opened_menu"
+        },
+        {
+          "text": "Pick Hide Edits to see the original. Show Edits brings them back.",
+          "focus": "photo",
+          "goal": "toggled_original"
+        },
+        {
+          "text": "The graph up top is the [[histogram]]: dark on the left, bright on the right.",
+          "anchor": "histogram"
+        },
+        {
+          "text": "Undo steps back, Redo steps forward. Undo once, then Redo.",
+          "anchor": "undo_button",
+          "goal": "undid"
+        },
+        {
+          "text": "[[crop|Crop]] lives on the photo. In Layers, tap Image, then close Layers.",
+          "anchor": "layers_button",
+          "goal": {
+            "did": "selected_layer",
+            "kind": "image"
+          }
+        },
+        {
+          "text": "Tap the crop icon at the top of the photo's sheet.",
+          "goal": "opened_crop"
+        },
+        {
+          "text": "That is the editor: a stack, a panel for the layer you picked, one menu.",
+          "focus": "photo",
+          "finale": true
+        }
+      ],
+      "minBuild": 27
     },
     {
       "id": "first-edit",
