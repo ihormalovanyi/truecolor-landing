@@ -87,7 +87,8 @@
         receive them, and the app has no access to your photo library at all. With iCloud
         Sync on, your Looks and the projects you save to iCloud travel between your devices
         through your own iCloud Drive, which we cannot see. The app does measure how its
-        features are used, and reports crashes and errors, so we can fix what breaks. This
+        features are used, keeps a count of installs and subscriptions, and reports crashes
+        and errors, so we can fix what breaks. This
         website sets no cookies and runs no trackers at all. The only personal data we hold
         about you directly is your email address, and only if you joined our mailing list
         while it was open.
@@ -164,7 +165,7 @@
         signals (for example, whether the device appears to be jailbroken). Each install
         is known by an identifier the analytics service generates and by a random one the
         app creates on first launch. Neither is tied to your name, your Apple Account or
-        your device’s advertising identifier; the analytics, crash and error services all
+        your device’s advertising identifier; the analytics, crash, error and subscription services all
         receive the same random one, so a crash can be matched to the session it happened
         in. These are short labels and counts. They never include your photos, your file
         names or your contact details.
@@ -189,6 +190,20 @@
         up to it (such as which screen was open), and the app and device version.
       </p>
 
+      <h3>Subscription records</h3>
+      <p>
+        The App Store version of the app connects to RevenueCat whenever it starts, with
+        the random identifier described under Usage analytics, technical details such as
+        the app version and operating system and, like any web request, your IP address.
+        When you start, renew or restore True Color Pro, it also sends the App Store’s
+        record of that transaction: the product, the dates, the price and currency, and
+        whether it is a free trial. RevenueCat also learns from Apple when a subscription
+        renews, is cancelled or is refunded. It never receives your card details, your
+        name or your Apple Account. We use it to count installs, trials, subscriptions and
+        renewals. A beta build from TestFlight connects only when you buy or restore Pro
+        in it.
+      </p>
+
       <h3>Who processes app data</h3>
       <ul>
         <li>
@@ -199,6 +214,10 @@
         <li>
           <strong>Error reports:</strong> <a href="https://sentry.io/privacy/">Sentry</a>,
           stored in the United States.
+        </li>
+        <li>
+          <strong>Subscription records:</strong>
+          <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, stored in the United States.
         </li>
         <li>
           <strong>Lessons, filters, LUTs and lesson photographs:</strong> the app
@@ -226,7 +245,7 @@
 
       <h3>Where the data goes, and what protects it</h3>
       <p>
-        Firebase, Sentry, GitHub and Apple all store this data in the
+        Firebase, Sentry, RevenueCat, GitHub and Apple all store this data in the
         <strong>United States</strong> — outside the EEA, the UK and Ukraine. Transfers
         there are covered by the European Commission’s Standard Contractual Clauses,
         which each of these providers includes in its data processing terms, and by the
@@ -240,7 +259,9 @@
         deleted by Firebase Crashlytics and Sentry. Event-level analytics data is kept by
         Firebase for up to <strong>14 months</strong>. The aggregate counts we actually
         read — how many people reached the editor this month — are kept indefinitely,
-        because at that point they describe the app rather than a device.
+        because at that point they describe the app rather than a device. Subscription
+        records are kept by RevenueCat for as long as we use its service, and are deleted
+        within 30 days after we stop.
       </p>
 
       <h3>Purchases, ads, accounts and tracking</h3>
@@ -254,6 +275,13 @@
         True Color Pro is a subscription billed by Apple through the App Store. Apple
         handles the payment, and we never see your card details or your Apple Account. See the
         <a href="terms.html">Terms of Service</a> for how subscriptions work.
+      </p>
+      <p>
+        The app asks Apple for an attribution token and passes it to RevenueCat, which
+        asks Apple whether the install came from an ad in App Store search and, if so,
+        from which campaign. Apple answers with the campaign, not with who you are. This
+        uses no advertising identifier and needs no tracking permission, and the app
+        still shows you no advertising itself.
       </p>
 
       <h3>TestFlight</h3>
@@ -344,11 +372,12 @@
       <p>
         The categories of personal information we collect are: <strong>identifiers</strong>
         (your email address, if you joined the mailing list; the install identifiers
-        described under Usage analytics) and <strong>internet or other
+        described under Usage analytics), <strong>commercial information</strong> (the App
+        Store’s record of your True Color Pro subscription) and <strong>internet or other
         electronic network activity</strong> (which app features you used, crash and error
         reports, and the IP address seen by our hosting providers). We collect them for the
-        purposes described above — running the mailing list, and improving and fixing the
-        app. We keep no other category: no geolocation, no contacts, no biometrics, and
+        purposes described above — running the mailing list, improving and fixing the app,
+        and counting subscriptions. We keep no other category: no geolocation, no contacts, no biometrics, and
         none of the contents of your photos.
       </p>
       <p>
@@ -370,7 +399,7 @@
         changes affecting the mailing list, we will also mention it by email.
       </p>
 
-      <p class="muted" style="margin-top: 40px;">Effective date: November 5, 2026</p>
+      <p class="muted" style="margin-top: 40px;">Effective date: November 16, 2026</p>
     </div>
   </main>
 
