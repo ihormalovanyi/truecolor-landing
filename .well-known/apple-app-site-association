@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["2PKVZCQ5NM.sandbox.app.truecolor"],
+        "components": [
+          { "/": "/app", "caseSensitive": false, "comment": "The app itself." },
+          { "/": "/app/*", "caseSensitive": false, "comment": "A tool of the app: /app/analog, /app/adjust, /app/filters, /app/alchemy, /app/editor." }
+        ]
+      }
+    ]
+  }
+}

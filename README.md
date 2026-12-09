@@ -14,6 +14,9 @@ beta.html       — «The beta is over» (сюди ще можуть вести 
 content/v1/     — knowledge.json + lessons.json, які тягне застосунок (НЕ ЧІПАТИ без гейтингу)
 media/          — фото уроків для застосунку (НЕ ЧІПАТИ); старі медіа лендингу тут більше не використовуються
 CNAME           — власний домен для GitHub Pages (gettruecolor.com)
+404.html        — «сторінки немає»; посилання /app/… без застосунку веде в App Store
+.well-known/apple-app-site-association — привʼязка gettruecolor.com/app/… до застосунку (universal links)
+.nojekyll       — без Jekyll, інакше GitHub Pages не віддає .well-known
 ```
 
 Збірка не потрібна — сайт деплоїться як є.
