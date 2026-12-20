@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>True Color: Layer Photo Editor for iPhone</title>
-<meta name="description" content="Desktop-grade color in your pocket. A layer photo editor for iPhone: Curves, Hue & Saturation, Black & White, masks, filters, Alchemy and your own LUTs, with every step still editable. Free on the App Store.">
+<title>True Color: Layer Photo Editor for iPhone and iPad</title>
+<meta name="description" content="Desktop-grade color in your pocket. A layer photo editor for iPhone and iPad: Curves, Hue & Saturation, Black & White, masks, filters, Alchemy and your own LUTs, with every step still editable. Free to download on the App Store.">
 <meta name="apple-itunes-app" content="app-id=6792055821">
 <meta name="theme-color" content="#F0F3F7">
 <meta name="color-scheme" content="light">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="True Color">
 <meta property="og:title" content="True Color: desktop-grade color in your pocket">
-<meta property="og:description" content="A layer photo editor for iPhone. Curves, masks, Looks and your own LUTs. Free on the App Store.">
+<meta property="og:description" content="A layer photo editor for iPhone and iPad. Curves, masks, Looks and your own LUTs. Free to download on the App Store.">
 <meta property="og:url" content="https://gettruecolor.com/">
 <meta property="og:image" content="https://gettruecolor.com/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="assets/fakeui.css">
 <script src="assets/demos.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"True Color","operatingSystem":"iOS 26","applicationCategory":"MultimediaApplication","url":"https://gettruecolor.com/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"True Color","operatingSystem":"iOS 26, iPadOS 26","applicationCategory":"MultimediaApplication","url":"https://gettruecolor.com/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <style>
 :root{
@@ -149,7 +149,7 @@ h3{font-size:clamp(24px,2.3vw,30px);line-height:1.15;letter-spacing:-.012em}
 /* ---------- ribbon ---------- */
 .ribbon{margin-top:clamp(56px,8vw,96px);background:var(--accent);color:#fff;rotate:-1.6deg;
   width:110%;margin-left:-5%;overflow:hidden;padding:16px 0;box-shadow:0 18px 40px -20px rgba(9,116,255,.6)}
-.track{display:flex;width:max-content;animation:scroll 60s linear infinite}
+.track{display:flex;width:max-content;animation:scroll 78s linear infinite}
 .track span{font-size:clamp(17px,2vw,22px);font-weight:600;letter-spacing:-.015em;white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:10px}
 .track svg.i{width:1.05em;height:1.05em;stroke-width:2;opacity:.92}
 @keyframes scroll{to{transform:translateX(-50%)}}
@@ -160,7 +160,7 @@ section.block{padding-top:clamp(72px,9vw,120px)}
 .head.center{margin:0 auto;text-align:center;align-items:center}
 .head p{margin:0;color:var(--ink-2);font-size:clamp(17px,1.6vw,19px);line-height:1.55;text-wrap:pretty;max-width:34em}
 
-/* four ways in: the app's own Home, stickers where the app has them */
+/* five ways in: the app's own Home, stickers where the app has them */
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(44px,6vw,72px)}
 .tile{position:relative;background:var(--card);border-radius:var(--radius-l);padding:26px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-width:0;
   transition:transform .35s var(--ease)}
@@ -173,17 +173,16 @@ section.block{padding-top:clamp(72px,9vw,120px)}
 .tile.pro .eyebrow{color:rgba(255,255,255,.6)}
 .tile.pro p{color:rgba(255,255,255,.76);font-size:18px}
 .tile.pro h3{font-size:clamp(28px,3vw,36px);letter-spacing:-.018em}
-.tile.pro .st{width:min(64%,370px);right:-1%;bottom:0;top:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.tile.pro .st{width:min(56%,350px);right:-1%;bottom:0;top:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
 .tile.pro > p:not(.eyebrow){max-width:44%}.tile.pro .pills{max-width:47%}
 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .pills span{font-size:14px;font-weight:500;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.88)}
-.tile.adjust{grid-column:3/span 2;min-height:242px;justify-content:flex-start}
-.tile.adjust .txt{display:flex;flex-direction:column;gap:8px;max-width:46%}
-.tile.adjust .st{width:min(66%,380px);right:-4px;bottom:-12px}
-.tile.filters,.tile.alchemy{min-height:242px}
+.tile:not(.pro){min-height:242px}
+.tile.adjust .st{width:clamp(132px,13.5vw,184px);right:-10px;top:-6px;rotate:-3deg}
+.tile.analog .st{width:clamp(84px,8.6vw,116px);right:-8px;top:-22px;rotate:5deg}
 .tile.filters .st{width:clamp(54px,6vw,76px);right:18px;top:-16px;rotate:7.5deg}
 .tile.alchemy .st{width:clamp(76px,8vw,104px);right:-6px;top:-30px;rotate:-4deg}
-.tile.filters p,.tile.alchemy p{max-width:13em}
+.tile:not(.pro) p{max-width:13em}
 
 /* ---------- the toolkit: live demos (assets/demos.js) with the app's controls (assets/fakeui.css) ---------- */
 .live{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:var(--ink-2)}
@@ -307,7 +306,6 @@ footer a:hover{color:#fff;text-decoration:underline}
 @media (max-width:900px){
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tile.pro{grid-column:1/-1;grid-row:auto;min-height:420px}
-  .tile.adjust{grid-column:1/-1}
   .feat{grid-template-columns:1fr;gap:28px}
   .feat.rev{grid-template-columns:1fr}
   .feat.rev .ftext{order:0}
@@ -334,12 +332,9 @@ footer a:hover{color:#fff;text-decoration:underline}
   .tile.pro .st{width:58%;top:-8px;bottom:auto;right:-2%}
   .tile.pro > p:not(.eyebrow),.tile.pro .pills{max-width:none}
   .tile.pro .pills{margin-top:12px;padding-top:0}
-  .tile.adjust{min-height:200px}
-  .tile.adjust .txt{max-width:52%}
-  .tile.adjust .st{width:56%}
-  .tile.filters,.tile.alchemy{min-height:200px}
-  .tile.filters p,.tile.alchemy p{font-size:15.5px}
-  .tile.filters h3,.tile.alchemy h3{font-size:23px}
+  .tile:not(.pro){min-height:200px}
+  .tile:not(.pro) p:not(.eyebrow){font-size:15.5px}
+  .tile:not(.pro) h3{font-size:23px}
   .cv{aspect-ratio:1/1;border-radius:28px}
   .cv-area{left:7%;right:7%;top:8%;bottom:22%}
   .cv-ui{left:12px;bottom:12px}
@@ -448,17 +443,10 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
   .plan{padding:24px}
 }
 
-/* proof: numbers in thin laurels, quotes as three columns between hairlines */
+/* proof: quotes as three columns between hairlines */
 .proof{padding-top:clamp(48px,5vw,72px)}
-.numbers{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 40px}
-.wreath{display:flex;align-items:center;justify-content:center;gap:10px}
-.wreath > div{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.wreath .lv{width:34px;height:88px;flex:none;filter:drop-shadow(0 1px 1px rgba(120,90,20,.25))}
-.wreath .lv.r{transform:scaleX(-1)}
-.numbers b{font-size:clamp(44px,4.4vw,60px);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.numbers span{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
-.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line)}
-.quotes figure{margin:0;padding:32px 36px 12px 0;display:flex;flex-direction:column;gap:16px;border-right:1px solid var(--line);margin-right:36px;min-width:0}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+.quotes figure{margin:0;padding:4px 36px 4px 0;display:flex;flex-direction:column;gap:16px;border-right:1px solid var(--line);margin-right:36px;min-width:0}
 .quotes figure:last-child{border-right:0;margin-right:0;padding-right:0}
 .quotes figcaption{display:flex;flex-direction:column;gap:2px}
 .quotes figcaption b{font-size:15px;font-weight:600;letter-spacing:-.005em}
@@ -469,7 +457,6 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
 @media (max-width:900px){
   .quotes{grid-template-columns:1fr;border-top:0}
   .quotes figure{border-right:0;margin-right:0;padding:24px 0;border-top:1px solid var(--line)}
-  .wreath .lv{width:26px;height:72px}
 }
 /* masks without the sheet */
 /* masks: the five kinds take turns on one photo, three seconds each, no controls */
@@ -489,7 +476,6 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DF8C"/><stop offset=".45" stop-color="#C9A24A"/><stop offset="1" stop-color="#9A7426"/></linearGradient></defs>
   <symbol id="i-exposure" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
   <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
   <symbol id="i-curves" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M6.5 17.5c4.8 0 3.6-11 11-11"/></symbol>
@@ -512,6 +498,13 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
   <symbol id="i-threshold" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 3.5h5.5a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H12z" fill="currentColor"/></symbol>
   <symbol id="i-invert" viewBox="0 0 24 24"><path d="M4 8.5h15l-3.5-3.5M20 15.5H5l3.5 3.5"/></symbol>
   <symbol id="i-fill" viewBox="0 0 24 24"><path d="M4.5 11.5 11 5l7.5 7.5L12 19z"/><path d="M4.5 11.5h14"/><path d="M20 15.5s1.6 2.1 1.6 3.1a1.6 1.6 0 0 1-3.2 0c0-1 1.6-3.1 1.6-3.1z"/></symbol>
+  <symbol id="i-lensfilter" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.8"/><path d="M9 12a3 3 0 0 1 3-3"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/><circle cx="15.2" cy="8.8" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-dodge" viewBox="0 0 24 24"><circle cx="12" cy="8.8" r="5.3"/><path d="M12 3.5a5.3 5.3 0 0 1 0 10.6z" fill="currentColor"/><path d="M12 14.1v6.4"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 4.5v15M16.5 4.5v15M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/></symbol>
+  <symbol id="i-glow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="6" opacity=".7"/><circle cx="12" cy="12" r="9" opacity=".4"/></symbol>
+  <symbol id="i-paint" viewBox="0 0 24 24"><path d="M19.8 4.2 11 13M8.9 13.4a3.2 3.2 0 0 1 1.9 1.9c.6 2.4-1.6 4.7-6.3 4.7 1.4-1.2 1.1-2.5 1.5-4.1a3 3 0 0 1 2.9-2.5z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 8V5h14v3M12 5v14M9 19h6"/></symbol>
   <symbol id="i-mask" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.6 2.6"/><circle cx="12" cy="12" r="4.2" fill="currentColor"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l9 5-9 5-9-5z"/><path d="M3 13.5l9 5 9-5"/></symbol>
   <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></symbol>
@@ -533,7 +526,6 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
   <symbol id="u-base" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5"/><path d="M8.5 15.5h7"/></symbol>
   <symbol id="u-eyeoff" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></symbol>
   <symbol id="u-hand" viewBox="0 0 24 24"><path d="M9 11.5V5.2a1.6 1.6 0 0 1 3.2 0v5.3M12.2 10V8.6a1.6 1.6 0 0 1 3.2 0v2M15.4 10.4a1.6 1.6 0 0 1 3.1.5v3.4a6.2 6.2 0 0 1-6.2 6.2h-.6a6 6 0 0 1-4.6-2.2L4.6 15a1.6 1.6 0 0 1 2.4-2.1L9 14.6"/></symbol>
-  <symbol id="laurel" viewBox="-6 0 40 104"><path d="M34.0 100.0Q-2 58 26 2" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/><path d="M29.9 94.9Q36.2 86.8 33.0 75.2Q26.4 85.2 29.9 94.9ZM27.1 91.0Q20.4 85.2 10.4 88.0Q18.8 94.1 27.1 91.0ZM23.7 85.5Q30.7 78.6 29.0 67.3Q21.5 76.0 23.7 85.5ZM21.6 81.5Q16.0 75.2 6.2 76.6Q13.4 83.4 21.6 81.5ZM19.0 75.8Q26.5 70.3 26.3 59.4Q18.2 66.6 19.0 75.8ZM17.5 71.7Q13.1 65.0 3.7 65.0Q9.5 72.4 17.5 71.7ZM15.8 65.8Q23.6 61.6 24.9 51.4Q16.2 57.0 15.8 65.8ZM14.9 61.5Q11.7 54.7 2.9 53.5Q7.3 61.1 14.9 61.5ZM14.1 55.5Q21.9 52.7 24.5 43.3Q15.6 47.3 14.1 55.5ZM13.8 51.1Q11.7 44.2 3.7 41.9Q6.8 49.7 13.8 51.1ZM13.8 44.8Q21.4 43.2 25.0 34.8Q16.3 37.4 13.8 44.8ZM14.2 40.3Q13.1 33.6 6.0 30.5Q7.8 38.1 14.2 40.3ZM15.0 33.8Q22.3 33.3 26.6 25.9Q18.2 27.3 15.0 33.8ZM16.0 29.1Q15.8 22.8 9.5 19.1Q10.3 26.4 16.0 29.1ZM17.8 22.5Q24.5 22.8 29.3 16.5Q21.4 16.8 17.8 22.5ZM19.3 17.7Q19.9 11.8 14.4 7.8Q14.3 14.6 19.3 17.7ZM21.9 10.9Q28.1 11.9 33.1 6.5Q25.8 5.9 21.9 10.9Z" fill="url(#gold)"/><path d="M30.2 92.9L32.5 78.1M25.2 90.7L13.4 88.5M24.3 83.6L28.2 70.2M19.7 80.9L9.1 77.5M19.9 74.0L25.1 62.1M15.7 70.8L6.4 66.3M16.9 64.1L23.3 54.0M13.3 60.4L5.4 55.1M15.4 54.0L22.5 45.6M12.3 49.7L5.9 43.9M15.3 43.5L22.8 36.8M12.9 38.7L7.9 32.8M16.7 32.7L24.1 27.6M14.9 27.4L11.2 21.7M19.5 21.6L26.6 17.9M18.4 15.9L15.7 10.5M23.8 10.1L30.3 7.6" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".8" stroke-linecap="round"/></symbol>
   <symbol id="u-pm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12M7.5 10h4M9.5 8v4M13 15.5h4"/></symbol>
 </svg>
 <a class="skip" href="#get">Skip to download</a>
@@ -551,7 +543,7 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
     <div class="wrap">
       <div class="top rise"><a class="brand" href="#top" aria-label="True Color"><img src="assets/icon-400.webp" alt="" width="32" height="32">True Color</a></div>
       <div class="stack-col">
-        <p class="eyebrow blue rise">Photo editor for iPhone</p>
+        <p class="eyebrow blue rise">Photo editor for iPhone and iPad</p>
         <h1 class="rise d1">Desktop-grade color.<br><span class="paint">In your pocket.</span></h1>
         <p class="lede rise d2">Layers, masks, Curves and your own LUTs, with every step still editable. Grade like a pro, or just tap a look.</p>
         <div class="cta rise d3" id="get">
@@ -559,7 +551,7 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
             <img src="assets/icon-400.webp" alt="" width="52" height="52">
             <span><small>Free on the App Store</small><b>Get True Color</b></span>
           </a>
-          <p class="fine">Free to download on iPhone with iOS 26 or later. No account, no upload, no trackers.</p>
+          <p class="fine">Free to download, for iPhone and iPad on version 26 or later. No account, no upload, no ads.</p>
         </div>
       </div>
     </div>
@@ -574,10 +566,10 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
       <p class="stage-cap"><span class="cc"><span class="c1">Three layers over your photo, none of them baked in</span><span class="c2">Folded flat: the graded photo</span></span><span class="hint"><span class="m">Hover to take it apart, click to fold it</span><span class="t">Drag sideways to take it apart</span></span></p>
     </div>
 
-    <div class="ribbon" role="region" aria-label="The 22 adjustment layers">
+    <div class="ribbon" role="region" aria-label="The 29 kinds of layer">
       <div class="track">
-        <span><svg class="i"><use href="#i-exposure"/></svg>Exposure</span><span><svg class="i"><use href="#i-contrast"/></svg>Brightness &amp; Contrast</span><span><svg class="i"><use href="#i-curves"/></svg>Curves</span><span><svg class="i"><use href="#i-levels"/></svg>Levels</span><span><svg class="i"><use href="#i-tone"/></svg>Tone</span><span><svg class="i"><use href="#i-detail"/></svg>Detail</span><span><svg class="i"><use href="#i-vibrance"/></svg>Vibrance</span><span><svg class="i"><use href="#i-wb"/></svg>White Balance</span><span><svg class="i"><use href="#i-hue"/></svg>Hue &amp; Saturation</span><span><svg class="i"><use href="#i-balance"/></svg>Color Balance</span><span><svg class="i"><use href="#i-dropper"/></svg>Selective Color</span><span><svg class="i"><use href="#i-bw"/></svg>Black &amp; White</span><span><svg class="i"><use href="#i-lens"/></svg>Lens</span><span><svg class="i"><use href="#i-mixer"/></svg>Channel Mixer</span><span><svg class="i"><use href="#i-filters"/></svg>Filters</span><span><svg class="i"><use href="#i-vignette"/></svg>Vignette</span><span><svg class="i"><use href="#i-gradmap"/></svg>Gradient Map</span><span><svg class="i"><use href="#i-grain"/></svg>Grain</span><span><svg class="i"><use href="#i-posterize"/></svg>Posterize</span><span><svg class="i"><use href="#i-threshold"/></svg>Threshold</span><span><svg class="i"><use href="#i-invert"/></svg>Invert</span><span><svg class="i"><use href="#i-fill"/></svg>Color Fill</span>
-        <span aria-hidden="true"><svg class="i"><use href="#i-exposure"/></svg>Exposure</span><span aria-hidden="true"><svg class="i"><use href="#i-contrast"/></svg>Brightness &amp; Contrast</span><span aria-hidden="true"><svg class="i"><use href="#i-curves"/></svg>Curves</span><span aria-hidden="true"><svg class="i"><use href="#i-levels"/></svg>Levels</span><span aria-hidden="true"><svg class="i"><use href="#i-tone"/></svg>Tone</span><span aria-hidden="true"><svg class="i"><use href="#i-detail"/></svg>Detail</span><span aria-hidden="true"><svg class="i"><use href="#i-vibrance"/></svg>Vibrance</span><span aria-hidden="true"><svg class="i"><use href="#i-wb"/></svg>White Balance</span><span aria-hidden="true"><svg class="i"><use href="#i-hue"/></svg>Hue &amp; Saturation</span><span aria-hidden="true"><svg class="i"><use href="#i-balance"/></svg>Color Balance</span><span aria-hidden="true"><svg class="i"><use href="#i-dropper"/></svg>Selective Color</span><span aria-hidden="true"><svg class="i"><use href="#i-bw"/></svg>Black &amp; White</span><span aria-hidden="true"><svg class="i"><use href="#i-lens"/></svg>Lens</span><span aria-hidden="true"><svg class="i"><use href="#i-mixer"/></svg>Channel Mixer</span><span aria-hidden="true"><svg class="i"><use href="#i-filters"/></svg>Filters</span><span aria-hidden="true"><svg class="i"><use href="#i-vignette"/></svg>Vignette</span><span aria-hidden="true"><svg class="i"><use href="#i-gradmap"/></svg>Gradient Map</span><span aria-hidden="true"><svg class="i"><use href="#i-grain"/></svg>Grain</span><span aria-hidden="true"><svg class="i"><use href="#i-posterize"/></svg>Posterize</span><span aria-hidden="true"><svg class="i"><use href="#i-threshold"/></svg>Threshold</span><span aria-hidden="true"><svg class="i"><use href="#i-invert"/></svg>Invert</span><span aria-hidden="true"><svg class="i"><use href="#i-fill"/></svg>Color Fill</span>
+        <span><svg class="i"><use href="#i-tone"/></svg>Tone</span><span><svg class="i"><use href="#i-contrast"/></svg>Brightness &amp; Contrast</span><span><svg class="i"><use href="#i-curves"/></svg>Curves</span><span><svg class="i"><use href="#i-levels"/></svg>Levels</span><span><svg class="i"><use href="#i-exposure"/></svg>Exposure</span><span><svg class="i"><use href="#i-vibrance"/></svg>Vibrance</span><span><svg class="i"><use href="#i-wb"/></svg>White Balance</span><span><svg class="i"><use href="#i-hue"/></svg>Hue &amp; Saturation</span><span><svg class="i"><use href="#i-balance"/></svg>Color Balance</span><span><svg class="i"><use href="#i-dropper"/></svg>Selective Color</span><span><svg class="i"><use href="#i-bw"/></svg>Black &amp; White</span><span><svg class="i"><use href="#i-lensfilter"/></svg>Lens Filter</span><span><svg class="i"><use href="#i-mixer"/></svg>Channel Mixer</span><span><svg class="i"><use href="#i-lab"/></svg>Lab</span><span><svg class="i"><use href="#i-dodge"/></svg>Dodge &amp; Burn</span><span><svg class="i"><use href="#i-detail"/></svg>Detail</span><span><svg class="i"><use href="#i-filters"/></svg>Filters</span><span><svg class="i"><use href="#i-lens"/></svg>Lens</span><span><svg class="i"><use href="#i-film"/></svg>Film &amp; Print</span><span><svg class="i"><use href="#i-vignette"/></svg>Vignette</span><span><svg class="i"><use href="#i-glow"/></svg>Glow</span><span><svg class="i"><use href="#i-gradmap"/></svg>Gradient Map</span><span><svg class="i"><use href="#i-grain"/></svg>Grain</span><span><svg class="i"><use href="#i-posterize"/></svg>Posterize</span><span><svg class="i"><use href="#i-threshold"/></svg>Threshold</span><span><svg class="i"><use href="#i-invert"/></svg>Invert</span><span><svg class="i"><use href="#i-fill"/></svg>Color Fill</span><span><svg class="i"><use href="#i-paint"/></svg>Paint</span><span><svg class="i"><use href="#i-text"/></svg>Text</span>
+        <span aria-hidden="true"><svg class="i"><use href="#i-tone"/></svg>Tone</span><span aria-hidden="true"><svg class="i"><use href="#i-contrast"/></svg>Brightness &amp; Contrast</span><span aria-hidden="true"><svg class="i"><use href="#i-curves"/></svg>Curves</span><span aria-hidden="true"><svg class="i"><use href="#i-levels"/></svg>Levels</span><span aria-hidden="true"><svg class="i"><use href="#i-exposure"/></svg>Exposure</span><span aria-hidden="true"><svg class="i"><use href="#i-vibrance"/></svg>Vibrance</span><span aria-hidden="true"><svg class="i"><use href="#i-wb"/></svg>White Balance</span><span aria-hidden="true"><svg class="i"><use href="#i-hue"/></svg>Hue &amp; Saturation</span><span aria-hidden="true"><svg class="i"><use href="#i-balance"/></svg>Color Balance</span><span aria-hidden="true"><svg class="i"><use href="#i-dropper"/></svg>Selective Color</span><span aria-hidden="true"><svg class="i"><use href="#i-bw"/></svg>Black &amp; White</span><span aria-hidden="true"><svg class="i"><use href="#i-lensfilter"/></svg>Lens Filter</span><span aria-hidden="true"><svg class="i"><use href="#i-mixer"/></svg>Channel Mixer</span><span aria-hidden="true"><svg class="i"><use href="#i-lab"/></svg>Lab</span><span aria-hidden="true"><svg class="i"><use href="#i-dodge"/></svg>Dodge &amp; Burn</span><span aria-hidden="true"><svg class="i"><use href="#i-detail"/></svg>Detail</span><span aria-hidden="true"><svg class="i"><use href="#i-filters"/></svg>Filters</span><span aria-hidden="true"><svg class="i"><use href="#i-lens"/></svg>Lens</span><span aria-hidden="true"><svg class="i"><use href="#i-film"/></svg>Film &amp; Print</span><span aria-hidden="true"><svg class="i"><use href="#i-vignette"/></svg>Vignette</span><span aria-hidden="true"><svg class="i"><use href="#i-glow"/></svg>Glow</span><span aria-hidden="true"><svg class="i"><use href="#i-gradmap"/></svg>Gradient Map</span><span aria-hidden="true"><svg class="i"><use href="#i-grain"/></svg>Grain</span><span aria-hidden="true"><svg class="i"><use href="#i-posterize"/></svg>Posterize</span><span aria-hidden="true"><svg class="i"><use href="#i-threshold"/></svg>Threshold</span><span aria-hidden="true"><svg class="i"><use href="#i-invert"/></svg>Invert</span><span aria-hidden="true"><svg class="i"><use href="#i-fill"/></svg>Color Fill</span><span aria-hidden="true"><svg class="i"><use href="#i-paint"/></svg>Paint</span><span aria-hidden="true"><svg class="i"><use href="#i-text"/></svg>Text</span>
       </div>
     </div>
   </section>
@@ -585,11 +577,6 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
   <!-- What people say -->
   <section class="block band white proof">
     <div class="wrap">
-      <div class="numbers" aria-label="In numbers">
-        <div class="wreath"><svg class="lv" aria-hidden="true"><use href="#laurel"/></svg><div><b>4.8</b><span>App Store rating</span></div><svg class="lv r" aria-hidden="true"><use href="#laurel"/></svg></div>
-        <div class="wreath"><svg class="lv" aria-hidden="true"><use href="#laurel"/></svg><div><b>120K</b><span>Downloads</span></div><svg class="lv r" aria-hidden="true"><use href="#laurel"/></svg></div>
-        <div class="wreath"><svg class="lv" aria-hidden="true"><use href="#laurel"/></svg><div><b>16K</b><span>Photos edited a month</span></div><svg class="lv r" aria-hidden="true"><use href="#laurel"/></svg></div>
-      </div>
       <div class="quotes">
         <figure>
           <p class="stars" aria-label="Five stars">★★★★★</p>
@@ -630,11 +617,11 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
     </div>
   </section>
 
-  <!-- Four ways in: the app's Home, as a bento -->
+  <!-- Five ways in: the app's Home, as a bento -->
   <section class="block band white">
     <div class="wrap">
       <div class="head center">
-        <p class="eyebrow blue">Four ways in</p>
+        <p class="eyebrow blue">Five ways in</p>
         <h2>Start with a tap.<br>Go as deep as you like.</h2>
       </div>
       <div class="bento">
@@ -646,12 +633,10 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
           <div class="pills"><span>Curves</span><span>Levels</span><span>Selective Color</span><span>Channel Mixer</span><span>Masks</span><span>RAW</span></div>
         </article>
         <article class="tile adjust">
-          <div class="txt">
-            <p class="eyebrow">Quick fix</p>
-            <h3>Adjust</h3>
-            <p>Light, color and detail in a few swipes.</p>
-          </div>
           <img class="st" src="assets/sticker-chameleon.webp" alt="" aria-hidden="true" loading="lazy" width="804" height="442">
+          <p class="eyebrow">Quick fix</p>
+          <h3>Adjust</h3>
+          <p>Light, color and detail.</p>
         </article>
         <article class="tile filters">
           <img class="st" src="assets/sticker-filters.webp" alt="" aria-hidden="true" loading="lazy" width="494" height="871">
@@ -664,6 +649,12 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
           <p class="eyebrow">Play</p>
           <h3>Alchemy</h3>
           <p>Mix styles with a fingertip.</p>
+        </article>
+        <article class="tile analog">
+          <img class="st" src="assets/sticker-film.webp" alt="" aria-hidden="true" loading="lazy" width="384" height="399">
+          <p class="eyebrow">Film</p>
+          <h3>Analog</h3>
+          <p>A lens, a film, a print.</p>
         </article>
       </div>
     </div>
@@ -772,16 +763,16 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
       <div class="rest-card">
         <div class="ftext">
           <h3><svg class="i"><use href="#i-detail"/></svg>And the rest</h3>
-          <p><strong>Twenty-two adjustment layers in all,</strong> each with its own panel, presets and reset. Plus Filters, your own .cube and .3dl LUTs, and Alchemy.</p>
+          <p><strong>Twenty-nine kinds of layer in all,</strong> from Exposure to Film, Glow, Paint and Text, each with its own panel and reset. Plus your own .cube and .3dl LUTs, and Alchemy.</p>
         </div>
         <div class="rest">
-          <span><svg class="i"><use href="#i-exposure"/></svg>Exposure</span><span><svg class="i"><use href="#i-levels"/></svg>Levels</span><span><svg class="i"><use href="#i-tone"/></svg>Tone</span><span><svg class="i"><use href="#i-balance"/></svg>Color Balance</span><span><svg class="i"><use href="#i-dropper"/></svg>Selective Color</span><span><svg class="i"><use href="#i-mixer"/></svg>Channel Mixer</span><span><svg class="i"><use href="#i-wb"/></svg>White Balance</span><span><svg class="i"><use href="#i-vibrance"/></svg>Vibrance</span><span><svg class="i"><use href="#i-gradmap"/></svg>Gradient Map</span><span><svg class="i"><use href="#i-detail"/></svg>Detail</span><span><svg class="i"><use href="#i-lens"/></svg>Lens</span><span><svg class="i"><use href="#i-vignette"/></svg>Vignette</span><span><svg class="i"><use href="#i-grain"/></svg>Grain</span><span><svg class="i"><use href="#i-fill"/></svg>Color Fill</span>
+          <span><svg class="i"><use href="#i-tone"/></svg>Tone</span><span><svg class="i"><use href="#i-contrast"/></svg>Brightness &amp; Contrast</span><span><svg class="i"><use href="#i-levels"/></svg>Levels</span><span><svg class="i"><use href="#i-exposure"/></svg>Exposure</span><span><svg class="i"><use href="#i-vibrance"/></svg>Vibrance</span><span><svg class="i"><use href="#i-wb"/></svg>White Balance</span><span><svg class="i"><use href="#i-balance"/></svg>Color Balance</span><span><svg class="i"><use href="#i-dropper"/></svg>Selective Color</span><span><svg class="i"><use href="#i-lensfilter"/></svg>Lens Filter</span><span><svg class="i"><use href="#i-mixer"/></svg>Channel Mixer</span><span><svg class="i"><use href="#i-lab"/></svg>Lab</span><span><svg class="i"><use href="#i-dodge"/></svg>Dodge &amp; Burn</span><span><svg class="i"><use href="#i-detail"/></svg>Detail</span><span><svg class="i"><use href="#i-filters"/></svg>Filters</span><span><svg class="i"><use href="#i-lens"/></svg>Lens</span><span><svg class="i"><use href="#i-film"/></svg>Film &amp; Print</span><span><svg class="i"><use href="#i-vignette"/></svg>Vignette</span><span><svg class="i"><use href="#i-glow"/></svg>Glow</span><span><svg class="i"><use href="#i-gradmap"/></svg>Gradient Map</span><span><svg class="i"><use href="#i-grain"/></svg>Grain</span><span><svg class="i"><use href="#i-posterize"/></svg>Posterize</span><span><svg class="i"><use href="#i-threshold"/></svg>Threshold</span><span><svg class="i"><use href="#i-invert"/></svg>Invert</span><span><svg class="i"><use href="#i-fill"/></svg>Color Fill</span><span><svg class="i"><use href="#i-paint"/></svg>Paint</span><span><svg class="i"><use href="#i-text"/></svg>Text</span>
         </div>
       </div>
       <div class="stats" aria-label="In numbers">
-        <div><b>22</b><span>adjustment layers, each with a panel of its own</span></div>
+        <div><b>29</b><span>kinds of layer, each with a panel of its own</span></div>
         <div><b>26</b><span>blend modes, with opacity and Blend If</span></div>
-        <div><b>5</b><span>kinds of mask: Subject, Depth, Gradient, Brush, Luminosity</span></div>
+        <div><b>8</b><span>kinds of mask: Subject, Object, Depth, Gradient, Brush, Lasso, Luminosity, Color</span></div>
         <div><b>0</b><span>pixels baked in until you save</span></div>
       </div>
     </div>
@@ -794,8 +785,8 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
         <div class="ftext">
           <p class="eyebrow blue">Masks</p>
           <h2>Touch only what needs touching.</h2>
-          <p><strong>Five kinds of mask, on any layer.</strong> Subject finds the lemon tree by itself. Depth keeps the near or the far. Gradient fades in from an edge. Brush is your finger. Luminosity follows the light. Stack them on one layer: intersect, add or subtract. While you edit a mask, red shows where the layer doesn't apply.</p>
-          <div class="kinds cyc" aria-label="Five kinds of mask"><span style="--i:0">Subject</span><span style="--i:1">Depth</span><span style="--i:2">Gradient</span><span style="--i:3">Brush</span><span style="--i:4">Luminosity</span></div>
+          <p><strong>Eight kinds of mask, on any layer.</strong> Five of them take turns here. Subject finds the lemon tree by itself. Depth keeps the near or the far. Gradient fades in from an edge. Brush is your finger. Luminosity follows the light. The other three: Object takes the thing you point at, Lasso the shape you draw, Color everything of one color. Stack them on one layer: intersect, add or subtract. While you edit a mask, red shows where the layer doesn't apply.</p>
+          <div class="kinds cyc" aria-label="The five kinds of mask shown here"><span style="--i:0">Subject</span><span style="--i:1">Depth</span><span style="--i:2">Gradient</span><span style="--i:3">Brush</span><span style="--i:4">Luminosity</span></div>
         </div>
         <figure class="mcyc" role="img" aria-label="A potted lemon tree and bougainvillea on a balcony above a seaside town. Each kind of mask in turn tints red the part of the photo the layer leaves alone.">
           <img src="assets/ph-town.webp" alt="" width="720" height="960" loading="lazy">
@@ -866,7 +857,7 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
         </article>
       </div>
       <div class="promises">
-        <div class="promise"><svg class="i"><use href="#i-phone"/></svg><div><b>Your photos stay on your iPhone</b><span>Edited on the device. No account, no upload.</span></div></div>
+        <div class="promise"><svg class="i"><use href="#i-phone"/></svg><div><b>Your photos stay on your device</b><span>Edited on the device. No account, no upload.</span></div></div>
         <div class="promise"><svg class="i"><use href="#i-layers"/></svg><div><b>Every step stays editable</b><span>Layers sit over the original. Switch one off next week.</span></div></div>
         <div class="promise"><svg class="i"><use href="#i-raw"/></svg><div><b>RAW and ProRAW</b><span>Opens with a develop stage of its own, under the layers.</span></div></div>
         <div class="promise"><svg class="i"><use href="#i-cloud"/></svg><div><b>On every device</b><span>Looks, LUTs and projects in step through iCloud.</span></div></div>
@@ -909,12 +900,12 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
       </div>
       <div class="faq">
         <details><summary>Is it free?</summary><p>True Color is free to download. The editor, the tools and the lessons need True Color Pro, a subscription through the App Store. Some plans start with a free trial, and the app shows the price before you confirm.</p></details>
-        <details><summary>Do my photos leave the phone?</summary><p>No. Editing happens on the device and there is no server that holds photographs, so there is nothing to upload, lose or hand over. What does leave is anonymous usage and crash data, listed in the <a href="privacy.html">Privacy Policy</a>. iCloud Sync, if you turn it on, goes to your own iCloud Drive.</p></details>
+        <details><summary>Do my photos leave the device?</summary><p>No. Editing happens on the device and there is no server that holds photographs, so there is nothing to upload, lose or hand over. What does leave is anonymous usage, crash and subscription data, listed in the <a href="privacy.html">Privacy Policy</a>. iCloud Sync, which you can turn off, goes to your own iCloud Drive.</p></details>
         <details><summary>Can I change an edit later?</summary><p>Always. Every adjustment is a layer over the original, and the original is never written to. Reopen a project next week, retune one layer or switch it off, and export again.</p></details>
         <details><summary>Which files can I open?</summary><p>JPEG, HEIC, PNG and RAW, including Apple ProRAW and DNG from most cameras. A RAW file opens with a develop stage of its own, under the layers.</p></details>
         <details><summary>Can I bring my own LUTs and presets?</summary><p>With Pro, .cube and .3dl files import into your own LUT library and sit next to the built-in Filters. Share a file to True Color, or tap Import a LUT in the Filters library. Your own edits save as Looks and follow you through iCloud.</p></details>
-        <details><summary>Does it work offline?</summary><p>The editor does, entirely. Academy lessons download their photograph the first time you open each one, then keep it.</p></details>
-        <details><summary>Which iPhone do I need?</summary><p>Any iPhone running iOS 26 or later. True Color is iPhone only.</p></details>
+        <details><summary>Does it work offline?</summary><p>The editor does. A few tools, such as the Depth mask, download their model once, the first time. Academy lessons download their photograph the first time you open each one, then keep it.</p></details>
+        <details><summary>Which devices does it run on?</summary><p>Any iPhone with iOS 26 or later and any iPad with iPadOS 26 or later. The iPad has the full editor, with Apple Pencil and keyboard shortcuts.</p></details>
         <details><summary>How do I cancel Pro?</summary><p>Subscriptions are handled by Apple: open the iOS Settings app, tap your name, then Subscriptions, choose True Color and cancel. You keep Pro until the end of the period you have paid for.</p></details>
         <details><summary>Who makes it?</summary><p>True Color is built and run in Ukraine by a sole developer. Write to <a href="mailto:connect@gettruecolor.com">connect@gettruecolor.com</a> in any language; one person reads it and replies.</p></details>
       </div>
@@ -930,7 +921,7 @@ section.block.band{padding-block:clamp(64px,7vw,104px)}
         <img src="assets/icon-400.webp" alt="" width="52" height="52" loading="lazy">
         <span><small>Free on the App Store</small><b>Get True Color</b></span>
       </a>
-      <p class="fine">For iPhone with iOS 26 or later. Editing needs True Color Pro, a subscription.</p>
+      <p class="fine">For iPhone and iPad on version 26 or later. Editing needs True Color Pro, a subscription.</p>
     </div>
   </section>
 </main>
