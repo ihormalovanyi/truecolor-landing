@@ -122,17 +122,42 @@
         <strong>add-only</strong> permission, which lets the app write a new photo and never
         read or change anything already in your library. If you import straight from the
         camera, iOS asks for the camera at that moment, and the captured photo is handled
-        exactly like a picked one.
+        exactly like a picked one. You can also open a photo in True Color from the share
+        sheet of another app; the app then receives that photo and nothing else.
       </p>
       <p>
-        The features that look like they need a server do not. Subject, object and depth detection
-        and the automatic adjustments all run on your device. Where a feature needs a model,
+        The features that look like they need a server do not. Subject, object, face and depth
+        detection, repairs and the automatic adjustments all run on your device. Where a feature needs a model,
         it is downloaded once (see below), and every photo it touches stays where it is.
       </p>
       <p>
         Your projects, layers, masks, saved Looks and imported filters live in the app’s
         private storage on your device, and therefore in your own device backups, according
         to your iOS backup settings. We hold no copy of any of it.
+      </p>
+
+      <h3>Faces in your photos</h3>
+      <p>
+        To retouch skin, eyes or teeth, the app has to know where a face is in the photo.
+        It finds the outline of the face, the eyes and the lips with the detector built
+        into iOS, <strong>on your device</strong>, and uses the result only to place the
+        retouch. It does not recognise people: it cannot tell whose face it is and does
+        not compare faces with each other.
+      </p>
+      <p>
+        The result is kept as a temporary file in the app’s own storage, so the retouch is
+        ready when you open the photo again. iOS may clear it at any time, and deleting the
+        app deletes it. It is never sent to us or to anyone else.
+      </p>
+
+      <h3>Details stored in a photo</h3>
+      <p>
+        A photo file can carry details written by the camera: the date, the camera and
+        lens, the exposure and, if the camera was allowed to add it, the place. When you
+        save or share an edited photo, the copy keeps the details the original had,
+        <strong>including the place</strong>. We never receive them, and the app never asks
+        for your location. To share a photo without the place, remove the location in the
+        Photos app first.
       </p>
 
       <h3>iCloud Sync</h3>
@@ -159,8 +184,8 @@
       <h3>Usage analytics</h3>
       <p>
         The app measures how it is used. We record events such as importing a photo,
-        opening the editor, adding an adjustment layer, applying a Look, changing a
-        setting, seeing the Pro screen, choosing a plan, being asked for photo or camera
+        opening the editor, opening the app from one of our links, adding an adjustment
+        layer, applying a Look, changing a setting, seeing the Pro screen, choosing a plan, being asked for photo or camera
         access and finishing an export, along with technical
         details like app version, device model, operating system and basic security
         signals (for example, whether the device appears to be jailbroken). Each install
@@ -174,8 +199,20 @@
         currency, and whether it starts a free trial.
       </p>
       <p>
+        When you first open the app, it asks three short questions: what describes you, what
+        you find hard in editing and what you would like to try. The answers you tap are
+        recorded as events like the ones above, under the same random identifiers. There is
+        nothing to type, and we do not know who gave them.
+      </p>
+      <p>
         We use this to see which parts of the editor people actually reach and where the
         app fails, so we know what to fix and build next.
+      </p>
+      <p>
+        When the app starts, it also asks the same service for a few settings, such as the
+        text of a screen. That request carries the identifier the service generated, the
+        app and iOS versions, the device’s language, region and time zone and, like any web
+        request, your IP address.
       </p>
 
       <h3>Crash reports</h3>
@@ -210,9 +247,9 @@
       <h3>Who processes app data</h3>
       <ul>
         <li>
-          <strong>Analytics and crash reports:</strong>
+          <strong>Analytics, crash reports and app settings:</strong>
           <a href="https://firebase.google.com/support/privacy">Google Firebase</a>
-          (Firebase Analytics and Crashlytics), stored in the United States.
+          (Firebase Analytics, Crashlytics and Remote Config), stored in the United States.
         </li>
         <li>
           <strong>Error reports:</strong> <a href="https://sentry.io/privacy/">Sentry</a>,
@@ -378,8 +415,8 @@
         (your email address, if you joined the mailing list; the install identifiers
         described under Usage analytics), <strong>commercial information</strong> (the App
         Store’s record of your True Color Pro subscription) and <strong>internet or other
-        electronic network activity</strong> (which app features you used, crash and error
-        reports, and the IP address seen by our hosting providers). We collect them for the
+        electronic network activity</strong> (which app features you used, the answers you
+        tapped at the first start, crash and error reports, and the IP address seen by our hosting providers). We collect them for the
         purposes described above — running the mailing list, improving and fixing the app,
         and counting subscriptions. We keep no other category: no geolocation, no contacts, no biometrics, and
         none of the contents of your photos.
@@ -403,7 +440,7 @@
         changes affecting the mailing list, we will also mention it by email.
       </p>
 
-      <p class="muted" style="margin-top: 40px;">Effective date: December 5, 2026</p>
+      <p class="muted" style="margin-top: 40px;">Effective date: December 20, 2026</p>
     </div>
   </main>
 
