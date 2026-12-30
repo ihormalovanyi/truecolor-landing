@@ -337,16 +337,24 @@
         are counted on our server.
       </p>
       <p>
-        To know that a request comes from a subscriber, and whose coins to count, the app sends
-        our server the App Store’s signed record of your True Color Pro subscription and, when
-        you buy coins, of that purchase. Such a record holds things like the product, the dates,
+        To know whether a request comes from a subscriber, and whose coins to count, the app sends
+        our server the App Store’s signed record of your True Color Pro subscription, if you have
+        one, and, when you buy coins, of that purchase. Such a record holds things like the product, the dates,
         the price and the country of the store. While Pro is active, the app also asks our
         server for your balance, even if you have never used AI Edit.
       </p>
       <p>
-        Our server does not store those records. From them it takes the number Apple gives your
-        account in this app alone or, where there is none, the number of your first subscription
-        purchase. It turns that number into a code and keeps under it:
+        Without True Color Pro, the app sends Apple’s signed record that your Apple&nbsp;Account
+        got the app in place of the subscription’s. It holds things like the app’s identifier and
+        version, the date you first got the app, and whether it came from the App Store or a test
+        build. It has no name, no email address and no payment details. The app sends it only once
+        you have allowed AI Edit or bought coins. Without Pro, if you have done neither, the app
+        sends nothing to this server.
+      </p>
+      <p>
+        Our server checks Apple’s signature on those records and does not store them. From them it
+        takes the number Apple gives your account in this app alone or, where a subscription’s
+        record has none, the number of your first subscription purchase. It turns that number into a code and keeps under it:
       </p>
       <ul>
         <li>
@@ -570,8 +578,8 @@
         (your email address, if you joined the mailing list; the install identifiers
         described under Usage analytics; the code our server keeps your coins under),
         <strong>commercial information</strong> (the App
-        Store’s record of your True Color Pro subscription and of the coins you buy, and your
-        balance of them) and <strong>internet or other
+        Store’s record of your True Color Pro subscription or, without one, of your getting the
+        app, its record of the coins you buy, and your balance of them) and <strong>internet or other
         electronic network activity</strong> (which app features you used, the answers you
         tapped at the first start, the stars and notes you give the app, crash and error reports, and the IP address seen by our hosting providers). We collect them for the
         purposes described above — running the mailing list, improving and fixing the app,
@@ -594,7 +602,7 @@
       <p>
         True Color and this website are not directed at children. If we learn we hold a
         child’s email address, we will delete it. We do not knowingly collect personal
-        information from children, and AI Edit sends no name, contact detail or
+        information from children, and AI Edit gives our AI provider no name, contact detail or
         identifier of the person using it.
       </p>
 
