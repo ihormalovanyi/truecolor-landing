@@ -265,7 +265,8 @@
         your device’s advertising identifier; the analytics, crash, error and subscription services all
         receive the same random one, so a crash can be matched to the session it happened
         in. These are short labels and counts. They never include your photos, your file
-        names or your contact details. When you buy True Color Pro, the analytics service
+        names or your contact details. The one exception is a note you write yourself when the
+        app asks for a rating (see below). When you buy True Color Pro, the analytics service
         also receives the App Store’s record of that purchase: the product, the price and
         currency, and whether it starts a free trial.
       </p>
@@ -274,6 +275,18 @@
         you find hard in editing and what you would like to try. The answers you tap are
         recorded as events like the ones above, under the same random identifiers. There is
         nothing to type, and we do not know who gave them.
+      </p>
+      <p>
+        From time to time the app asks how you like it, or how you like a block of lessons you
+        have finished, from one to five stars. Below five stars you can add a note, if you want
+        to. That the question was shown, your stars, what brought the question up and, for
+        lessons, which block it was about are recorded as events like the ones above. If you
+        send a note, its first 100 characters go to the analytics service and the whole note goes
+        to our error-reporting service, with your stars and the same random identifier, but with
+        no name or email address attached. We read these notes, so <strong>please do not put
+        personal details in them</strong>. After five stars the app may ask Apple to show the App
+        Store’s own rating window. That window is Apple’s, and it does not tell the app what you
+        do there.
       </p>
       <p>
         We use this to see which parts of the editor people actually reach and where the
@@ -357,7 +370,7 @@
           (Firebase Analytics, Crashlytics and Remote Config), stored in the United States.
         </li>
         <li>
-          <strong>Error reports:</strong> <a href="https://sentry.io/privacy/">Sentry</a>,
+          <strong>Error reports and the notes you add to a rating:</strong> <a href="https://sentry.io/privacy/">Sentry</a>,
           stored in the United States.
         </li>
         <li>
@@ -414,7 +427,9 @@
       <p>
         Crash and error reports are kept for up to <strong>90 days</strong> and then
         deleted by Firebase Crashlytics and Sentry. Event-level analytics data is kept by
-        Firebase for up to <strong>14 months</strong>. The aggregate counts we actually
+        Firebase for up to <strong>14 months</strong>. A note you add to a rating is kept as long
+        as the other data in each of these services: its first 100 characters in Firebase, the
+        whole note in Sentry. The aggregate counts we actually
         read — how many people reached the editor this month — are kept indefinitely,
         because at that point they describe the app rather than a device. Subscription
         records are kept by RevenueCat for as long as we use its service, and are deleted
@@ -525,7 +540,8 @@
         withdraw at any time. We process app usage and crash data on the basis of our
         <strong>legitimate interest</strong> (Art. 6(1)(f)) in understanding how the app
         is used and keeping it working. We process crash and error reports on the same
-        basis, for the narrower interest of finding and fixing what breaks. We keep all of
+        basis, for the narrower interest of finding and fixing what breaks, and your ratings
+        and notes to learn what to improve. We keep all of
         it to a minimum, none of it includes your photos, and you can object to any of it
         using the contact below.
       </p>
@@ -557,7 +573,7 @@
         Store’s record of your True Color Pro subscription and of the coins you buy, and your
         balance of them) and <strong>internet or other
         electronic network activity</strong> (which app features you used, the answers you
-        tapped at the first start, crash and error reports, and the IP address seen by our hosting providers). We collect them for the
+        tapped at the first start, the stars and notes you give the app, crash and error reports, and the IP address seen by our hosting providers). We collect them for the
         purposes described above — running the mailing list, improving and fixing the app,
         counting subscriptions, answering AI requests and keeping your coins. We keep no other category: no geolocation, no contacts, no biometrics, and
         none of the contents of your photos.
