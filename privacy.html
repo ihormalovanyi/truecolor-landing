@@ -86,8 +86,8 @@
         <strong>The short version:</strong> your photos stay on your device. We never
         receive them, and the app has no access to your photo library at all. With iCloud
         Sync on, your Looks and the projects you save to iCloud travel between your devices
-        through your own iCloud Drive, which we cannot see. AI Edit and Mentor, if you choose
-        to use them, send your words and a written description of the photo to an AI provider,
+        through your own iCloud Drive, which we cannot see. AI Edit, if you choose
+        to use it, sends your words and a written description of the photo to an AI provider,
         never the photo itself. The app does measure how its
         features are used, keeps a count of installs and subscriptions, and reports crashes
         and errors, so we can fix what breaks. This
@@ -116,8 +116,8 @@
       <p>
         True Color edits your photos on your device. Your images are never uploaded to
         us, never processed on a server, and never sent to any analytics or crash
-        service. Editing works the same with the phone in airplane mode. The exceptions are
-        AI Edit and Mentor: they need a connection, and they send a description of the photo,
+        service. Editing works the same with the phone in airplane mode. The exception is
+        AI Edit: it needs a connection, and it sends a description of the photo,
         not the photo (see below).
       </p>
       <p>
@@ -131,7 +131,7 @@
         sheet of another app; the app then receives that photo and nothing else.
       </p>
       <p>
-        Apart from AI Edit and Mentor, the features that look like they need a server do not.
+        Apart from AI Edit, the features that look like they need a server do not.
         Subject, person, object, face and depth
         detection, repairs and the automatic adjustments all run on your device. Where a feature needs a model,
         it is downloaded once (see below), and every photo it touches stays where it is.
@@ -140,7 +140,7 @@
         Your projects, layers, masks, saved Looks and imported filters live in the app’s
         private storage on your device, and therefore in your own device backups, according
         to your iOS backup settings. We hold no copy of any of it, except for an AI answer
-        during the short time described under AI Edit and Mentor.
+        during the short time described under AI Edit.
       </p>
 
       <h3>Faces in your photos</h3>
@@ -162,7 +162,7 @@
         mask you make is saved in your project like any other.
       </p>
       <p>
-        If you use AI Edit or Mentor, the description that is sent says how many faces and
+        If you use AI Edit, the description that is sent says how many faces and
         people are in the photo, where they are in the frame, and the typical color and
         brightness of the skin in a face, so that an edit can respect it. It cannot say who
         they are, because the app does not know.
@@ -178,10 +178,10 @@
         Photos app first.
       </p>
 
-      <h3>AI Edit and Mentor</h3>
+      <h3>AI Edit</h3>
       <p>
-        AI Edit turns your words into Looks, which are sets of editor settings. Mentor writes
-        a lesson for one photo of yours. An AI model writes both answers, and it runs on the
+        AI Edit turns your words into Looks, which are sets of editor settings. An AI
+        model writes the answer, and it runs on the
         servers of our AI provider, <strong>Anthropic</strong>. Before the first request the
         app names the provider and asks for your permission. Without it, none of what is listed
         here is sent. You can take your permission back at any time in
@@ -199,14 +199,9 @@
           frame.
         </li>
         <li>
-          <strong>For AI Edit:</strong> the words you type, what you asked before in the same
+          <strong>Your request:</strong> the words you type, what you asked before in the same
           conversation, the Look you want to change, and the names and settings of your own
           layers.
-        </li>
-        <li>
-          <strong>For Mentor:</strong> your answers about the photo (what it shows, what it is
-          for and how it should feel), the spot you tapped, measurements of the picture and, for
-          the second half of the lesson, the steps of the first half as you left them.
         </li>
       </ul>
       <p>
@@ -216,10 +211,9 @@
         yourself or other people.
       </p>
       <p>
-        <strong>Our server does not keep or log your words, your answers or the
+        <strong>Our server does not keep or log your words or the
         description.</strong> It keeps the answer for a short time, so that a lost connection
-        does not cost you the result: the Looks of a request for up to ten minutes, and each
-        half of a lesson for up to 24 hours. They go sooner once the app says it has them.
+        does not cost you the result: the Looks of a request for up to ten minutes. They go sooner once the app says it has them.
         After that time nobody can get them from our server, though deleting them can take some
         hours more. Anthropic, as a rule, keeps the text of a request and its answer for up to
         30 days, and longer only if its own checks flag a request as breaking its rules, or the
@@ -227,9 +221,7 @@
       </p>
       <p>
         On your device, your words and the Looks you got are kept in the project they belong
-        to. They are part of it when you save the project to iCloud or share its file. While a
-        Mentor lesson is open, the app also keeps a copy of its photo and your answers on your
-        device.
+        to. They are part of it when you save the project to iCloud or share its file.
       </p>
 
       <h3>iCloud Sync</h3>
@@ -326,7 +318,7 @@
 
       <h3>Coins and the records on our server</h3>
       <p>
-        Coins pay for AI Edit, for Mentor and for extras in the Academy. The coins you earn are
+        Coins pay for AI Edit and for extras in the Academy. The coins you earn are
         part of your Academy progress, described under iCloud Sync, and the app tells our server
         how many you have when you ask for something that costs coins there. The coins you buy
         are counted on our server.
@@ -373,11 +365,11 @@
           <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, stored in the United States.
         </li>
         <li>
-          <strong>AI answers for AI Edit and Mentor:</strong>
+          <strong>AI answers for AI Edit:</strong>
           <a href="https://www.anthropic.com/legal/privacy">Anthropic</a>, in the United States.
         </li>
         <li>
-          <strong>Our server for AI Edit, Mentor and coins:</strong> it runs on
+          <strong>Our server for AI Edit and coins:</strong> it runs on
           <a href="https://firebase.google.com/support/privacy">Google Firebase</a>
           (Cloud Functions and Cloud Firestore), in the United States. Like any web request, a
           request to it reveals your IP address, which Google’s log of web requests can keep.
@@ -431,8 +423,7 @@
       <p>
         The text of an AI request is not kept by us, and as a rule is kept by Anthropic for up to
         <strong>30 days</strong> (longer if a request is flagged as breaking its rules). The Looks of an answer wait on our server for up to
-        <strong>10 minutes</strong>, and half a Mentor lesson for up to
-        <strong>24 hours</strong>. The counts of your AI requests are deleted about
+        <strong>10 minutes</strong>. The counts of your AI requests are deleted about
         <strong>40 days</strong> after they last changed; one that still holds coins you bought
         stays until those are settled. An IP address in Google’s log of
         requests to our server is kept for up to <strong>30 days</strong>. Your balance of bought
@@ -539,7 +530,7 @@
         using the contact below.
       </p>
       <p>
-        We send your words, your answers and the description of a photo to our AI provider on the
+        We send your words and the description of a photo to our AI provider on the
         basis of the <strong>consent</strong> (Art. 6(1)(a)) you give in the app before the first
         request, and you can withdraw it in <em>Settings → Preferences</em>. We keep your coin
         balance and the records of your purchases to give you what you paid for, which is the
@@ -572,7 +563,7 @@
         none of the contents of your photos.
       </p>
       <p>
-        If you use AI Edit or Mentor, we also collect the words, the answers and the description
+        If you use AI Edit, we also collect the words and the description
         of the photo you send, only to pass them to our AI provider for the answer. Our server
         does not keep them.
       </p>
@@ -587,8 +578,8 @@
       <p>
         True Color and this website are not directed at children. If we learn we hold a
         child’s email address, we will delete it. We do not knowingly collect personal
-        information from children, and AI Edit and Mentor send no name, contact detail or
-        identifier of the person using them.
+        information from children, and AI Edit sends no name, contact detail or
+        identifier of the person using it.
       </p>
 
       <h2>Changes to this policy</h2>
