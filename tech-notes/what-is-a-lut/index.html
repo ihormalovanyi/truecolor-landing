@@ -38,18 +38,31 @@
 <p>Plenty of photo filters are LUTs: small files with the answers already inside. It’s a clever trick, and we use it too. But when you move a slider in True Color, the app works the color out again, from your photo and your settings. Here’s why we took the longer road.</p>
 <h2 id="what-is-a-lut">What is a LUT?</h2>
 <p>LUT stands for lookup table. Think of a phrase book for color: this blue becomes that teal, this gray becomes a warmer gray. Someone makes an edit once and writes the translations down, and after that an app only has to look them up.</p>
-<p>A photo can hold more than 16 million colors, so nobody writes down all of them. A 3D LUT, the kind that comes as a .cube file, keeps a grid of them instead, usually 17, 33 or 65 points along each side. A color that falls between the points is blended from its neighbors.</p>
-<p>The result is easy to share and always fast, however complicated the edit was.</p>
+<h3 id="1d-or-3d">1D or 3D</h3>
+<p>A 1D LUT is three separate lists, one each for red, green and blue. It works like curves: it can change brightness, contrast and the balance between the channels. But the new red depends only on the old red. So a 1D LUT can’t touch saturation, and it can’t recolor a blue sky without shifting the grays too.</p>
+<p>A 3D LUT looks at all three channels at once. Its table is a cube: red runs along one side, green along another and blue along the third, and every point inside holds a finished color. That’s how it can turn blues teal and leave grays gray.</p>
+<h3 id="what-s-inside-a-cube-file">What’s inside a .cube file</h3>
+<p>Plain text. You can open one in any text editor. This is the start of the table from the demo further down:</p>
+<pre><code>LUT_3D_SIZE 33
+0.0140 0.0140 0.0140
+0.0286 0.0140 0.0140
+0.0483 0.0140 0.0140
+0.0729 0.0140 0.0140</code></pre>
+<p>Each line is one point, and the three numbers are the red, green and blue that come out, from 0 to 1. The file never says which color went in, because the order is fixed: red changes fastest, then green, then blue.</p>
+<h3 id="between-the-points">Between the points</h3>
+<p>A photo can hold more than 16 million colors, and nobody writes down all of them. A grid usually has 17, 33 or 65 points along each side, so most colors fall between them and the app blends the neighbors. Trilinear interpolation takes the eight corners of the small cube around a color and averages them by distance. Tetrahedral interpolation uses only four of them, and tends to keep grays cleaner.</p>
+<p>Either way it’s a handful of reads for each pixel, however complicated the edit was. That’s why LUTs are easy to share and always fast.</p>
 <h2 id="17-vs-33-vs-65-points-size-and-precision">17 vs 33 vs 65 points: size and precision</h2>
 <p>LUTs come in different resolutions. More points mean a closer match and a heavier file. We took one strong edit, with steep contrast and much deeper blues, and ran 60,000 random colors through it twice: calculated, then looked up in a table.</p>
 <div class="table"><table><thead><tr><th>LUT points</th><th>Colors stored</th><th>.cube file</th><th>Colors off</th><th>Worst miss</th></tr></thead><tbody><tr><td>17</td><td>4,913</td><td>0.1 MB</td><td>9%</td><td>44</td></tr><tr><td>33</td><td>35,937</td><td>1 MB</td><td>3%</td><td>19</td></tr><tr><td>65</td><td>274,625</td><td>7.4 MB</td><td>0.4%</td><td>10</td></tr><tr><td><strong>Math</strong></td><td><strong>0</strong></td><td><strong>0 MB</strong></td><td><strong>0%</strong></td><td><strong>0</strong></td></tr></tbody></table></div>
 <p>Misses are in levels, out of the 255 a channel has, and “colors off” counts those that missed by more than two. The calculated edit is what we measure against, so its own row is all zeros.</p>
-<p>A gentle look had no such trouble: with 33 points its worst miss was about one level. The losses gather where an edit turns sharply, and there a smooth sky can pick up a fold that was never in the photo.</p>
+<p>A gentle look had no such trouble: with 33 points its worst miss was about one level. The losses gather where an edit turns sharply.</p>
+<p>The reason is in the gaps. In a 17 point table the neighbors stand 16 levels apart, in a 33 point one 8, and in a 65 point one 4. Whatever the edit does inside a gap, the table replaces with a straight line. So a smooth sky can pick up a fold that was never in the photo.</p>
 <figure><img src="/posts/img/lut-strips.webp" alt="One sweep of blues after the same edit: calculated, from a 33 point table and from a 17 point table" width="1400" height="774" loading="lazy"><figcaption>One edit over a sweep of blues. The bottom strip has folds the top one doesn’t.</figcaption></figure>
 <p>A calculation has no such trade to make. It’s exact at any setting and weighs next to nothing, because all a layer has to keep is where you left its sliders.</p>
 <h2 id="what-a-lut-can-t-know">What a LUT can’t know</h2>
 <p>Precision is the smaller problem. The bigger one is that a table sees a color and nothing else about the picture.</p>
-<ul><li><strong>Where it is.</strong> A blue sky and a shirt of the same blue get the same answer.</li><li><strong>What’s around it.</strong> Film grain, glow, halation, sharpening and a vignette all depend on a pixel’s place or its neighbors. A table can’t hold them.</li><li><strong>What you meant.</strong> The steps behind the look are gone. You can turn the whole thing down, but you can’t ask for the same look with softer shadows.</li></ul>
+<ul><li><strong>Where it is.</strong> A blue sky and a shirt of the same blue get the same answer.</li><li><strong>What’s around it.</strong> Film grain, glow, halation, sharpening and a vignette all depend on a pixel’s place or its neighbors. A table can’t hold them.</li><li><strong>What the numbers mean.</strong> A LUT made for flat log video expects flat log video. Put it on an ordinary photo and the contrast goes through the roof, and the table can’t tell.</li><li><strong>What you meant.</strong> The steps behind the look are gone. You can turn the whole thing down, but you can’t ask for the same look with softer shadows.</li></ul>
 <h2 id="lut-vs-math-try-both">LUT vs math: try both</h2>
 <p>Here is one edit in both forms, side by side. To begin with, you can’t tell them apart. The LUT on the left has a single control, Intensity: more of the look, or less. On the right the same edit is calculated, so every part of it moves. It can also do two things a table has no room for: darken only the corners, and keep off the boat.</p>
 <figure class="embed"><div class="play" id="lut-vs-math" data-photo="/posts/img/lut-dory.webp" data-mask="/posts/img/lut-dory-mask.webp">

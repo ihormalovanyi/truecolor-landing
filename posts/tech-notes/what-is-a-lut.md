@@ -12,9 +12,31 @@ Plenty of photo filters are LUTs: small files with the answers already inside. I
 
 LUT stands for lookup table. Think of a phrase book for color: this blue becomes that teal, this gray becomes a warmer gray. Someone makes an edit once and writes the translations down, and after that an app only has to look them up.
 
-A photo can hold more than 16 million colors, so nobody writes down all of them. A 3D LUT, the kind that comes as a .cube file, keeps a grid of them instead, usually 17, 33 or 65 points along each side. A color that falls between the points is blended from its neighbors.
+### 1D or 3D
 
-The result is easy to share and always fast, however complicated the edit was.
+A 1D LUT is three separate lists, one each for red, green and blue. It works like curves: it can change brightness, contrast and the balance between the channels. But the new red depends only on the old red. So a 1D LUT can’t touch saturation, and it can’t recolor a blue sky without shifting the grays too.
+
+A 3D LUT looks at all three channels at once. Its table is a cube: red runs along one side, green along another and blue along the third, and every point inside holds a finished color. That’s how it can turn blues teal and leave grays gray.
+
+### What’s inside a .cube file
+
+Plain text. You can open one in any text editor. This is the start of the table from the demo further down:
+
+```
+LUT_3D_SIZE 33
+0.0140 0.0140 0.0140
+0.0286 0.0140 0.0140
+0.0483 0.0140 0.0140
+0.0729 0.0140 0.0140
+```
+
+Each line is one point, and the three numbers are the red, green and blue that come out, from 0 to 1. The file never says which color went in, because the order is fixed: red changes fastest, then green, then blue.
+
+### Between the points
+
+A photo can hold more than 16 million colors, and nobody writes down all of them. A grid usually has 17, 33 or 65 points along each side, so most colors fall between them and the app blends the neighbors. Trilinear interpolation takes the eight corners of the small cube around a color and averages them by distance. Tetrahedral interpolation uses only four of them, and tends to keep grays cleaner.
+
+Either way it’s a handful of reads for each pixel, however complicated the edit was. That’s why LUTs are easy to share and always fast.
 
 ## 17 vs 33 vs 65 points: size and precision
 
@@ -28,7 +50,9 @@ LUTs come in different resolutions. More points mean a closer match and a heavie
 
 Misses are in levels, out of the 255 a channel has, and “colors off” counts those that missed by more than two. The calculated edit is what we measure against, so its own row is all zeros.
 
-A gentle look had no such trouble: with 33 points its worst miss was about one level. The losses gather where an edit turns sharply, and there a smooth sky can pick up a fold that was never in the photo.
+A gentle look had no such trouble: with 33 points its worst miss was about one level. The losses gather where an edit turns sharply.
+
+The reason is in the gaps. In a 17 point table the neighbors stand 16 levels apart, in a 33 point one 8, and in a 65 point one 4. Whatever the edit does inside a gap, the table replaces with a straight line. So a smooth sky can pick up a fold that was never in the photo.
 
 ![One sweep of blues after the same edit: calculated, from a 33 point table and from a 17 point table](/posts/img/lut-strips.webp "One edit over a sweep of blues. The bottom strip has folds the top one doesn’t.")
 
@@ -40,6 +64,7 @@ Precision is the smaller problem. The bigger one is that a table sees a color an
 
 - **Where it is.** A blue sky and a shirt of the same blue get the same answer.
 - **What’s around it.** Film grain, glow, halation, sharpening and a vignette all depend on a pixel’s place or its neighbors. A table can’t hold them.
+- **What the numbers mean.** A LUT made for flat log video expects flat log video. Put it on an ordinary photo and the contrast goes through the roof, and the table can’t tell.
 - **What you meant.** The steps behind the look are gone. You can turn the whole thing down, but you can’t ask for the same look with softer shadows.
 
 ## LUT vs math: try both
