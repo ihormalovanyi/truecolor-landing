@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>True Color</title><link>https://gettruecolor.com/</link><description>Guides, technical articles and news of True Color, the layer photo editor for iPhone and iPad.</description><language>en</language>
+<item><title>What Is a LUT, and Why True Color Does the Math</title><link>https://gettruecolor.com/tech-notes/what-is-a-lut/</link><guid>https://gettruecolor.com/tech-notes/what-is-a-lut/</guid><category>Tech Notes</category><pubDate>Fri, 01 Jan 2027 09:00:00 +0000</pubDate><description>How LUTs work, what 17, 33 and 65 point tables lose, and why True Color, a photo editor for iPhone, calculates your edits instead.</description></item>
+</channel></rss>

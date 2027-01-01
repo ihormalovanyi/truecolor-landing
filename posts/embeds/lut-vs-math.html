@@ -1,0 +1,19 @@
+<div class="play" id="lut-vs-math" data-photo="/posts/img/lut-dory.webp" data-mask="/posts/img/lut-dory-mask.webp">
+  <div class="pair">
+    <div><div class="view"><img src="/posts/img/lut-dory.webp" alt="An old wooden boat on a pebble beach under a blue sky with clouds" width="1080" height="900" loading="lazy"><canvas width="720" height="900" aria-hidden="true"></canvas><span class="tag">LUT</span></div><p>Follows Intensity only</p></div>
+    <div><div class="view"><img src="/posts/img/lut-dory.webp" alt="" width="1080" height="900" loading="lazy"><canvas width="720" height="900" aria-hidden="true"></canvas><span class="tag">Math</span></div><p>Follows every slider</p></div>
+  </div>
+  <div class="ctl">
+    <div class="head"><b>One edit</b><button type="button" class="chip" data-do="bake">Bake LUT</button><button type="button" class="chip" data-do="reset">Reset</button></div>
+    <div class="sl" data-k="amount" data-v="100" data-min="0" data-unit="%">Intensity</div>
+    <div class="row5">
+      <div class="sl sq" data-k="warmth" data-v="30" data-short="Warm">Warmth</div>
+      <div class="sl sq" data-k="contrast" data-v="70" data-short="Con">Contrast</div>
+      <div class="sl sq" data-k="shadows" data-v="20" data-short="Shad">Shadows</div>
+      <div class="sl sq" data-k="blues" data-v="75" data-short="Blue">Blues</div>
+      <div class="sl sq" data-k="vignette" data-v="0" data-min="0" data-short="Vig">Vignette</div>
+    </div>
+    <div class="seg" role="group" aria-label="Mask: where the edit goes"><button type="button" data-mask="0" data-first>No mask</button><button type="button" data-mask="1">Boat</button><button type="button" data-mask="2">Background</button></div>
+  </div>
+</div>
+<script src="/assets/lut-vs-math.js" defer></script>

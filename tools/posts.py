@@ -21,6 +21,8 @@ A post is one file, posts/<shelf>/<address>.md, and becomes https://gettruecolor
     > quotes, ``` blocks of code, --- a line. A picture is ![what it shows](/posts/img/name.webp "Caption").
     A heading that begins with a number, "## 1. Add a layer", is a step.
     Before and after:  ::compare /posts/img/a.webp /posts/img/b.webp "Caption"
+    Something to play with, kept in posts/embeds/name.html:  ::embed name "Caption"
+    A table is lines of | cell | cell |, and the first of them is its head.
 
 A shelf with no posts has no page, no link and no line in the map.
 """
@@ -72,7 +74,7 @@ def inline(t):
 
 def body(text):
     out, lines, i = [], text.strip("\n").split("\n"), 0
-    starts = re.compile(r"(#{2,3} |```|> |[-*] |\d+\. |!\[|::compare |---$)")
+    starts = re.compile(r"(#{2,3} |```|> |[-*] |\d+\. |!\[|::compare |::embed |---$|\| )")
     caption = lambda c: f"<figcaption>{inline(c)}</figcaption>" if c else ""
     while i < len(lines):
         l = lines[i].rstrip()
@@ -96,6 +98,15 @@ def body(text):
             out.append(f'<figure><div class="ba" style="aspect-ratio:{w}/{h}">{img(m[1], "Before")}{img(m[2], "After")}<span class="cap l">Before</span>'
                        f'<span class="cap r">After</span><i class="line"></i><span class="knob" aria-hidden="true"></span>'
                        f'<input type="range" min="0" max="100" value="50" aria-label="Before and after"></div>{caption(m[3])}</figure>'); i += 1; continue
+        if m := re.match(r'::embed (\S+)(?: "(.*)")?$', l):
+            f = ROOT / "posts" / "embeds" / f"{m[1]}.html"
+            if not f.is_file(): sys.exit(f"No such thing to play with: {f}")
+            out.append(f'<figure class="embed">{f.read_text(encoding="utf8").strip()}{caption(m[2])}</figure>'); i += 1; continue
+        if l.startswith("| "):
+            rows = []
+            while i < len(lines) and lines[i].startswith("| "): rows.append([inline(c.strip()) for c in lines[i].strip().strip("|").split("|")]); i += 1
+            out.append('<div class="table"><table><thead><tr>' + "".join(f"<th>{c}</th>" for c in rows[0]) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows[1:]) + "</tbody></table></div>"); continue
         if re.match(r"([-*]|\d+\.) ", l):
             tag = "ul" if l[0] in "-*" else "ol"; items = []
             while i < len(lines) and (m := re.match(r"(?:[-*]|\d+\.) (.+)", lines[i])): items.append(m[1]); i += 1
@@ -140,7 +151,7 @@ def page(path, title, description, main, full, shelf, image=None, ld=None, more=
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(title)} · True Color</title>
+<title>{e(title) if len(title) > 47 or "True Color" in title else e(title) + " · True Color"}</title>
 <meta name="description" content="{e(description)}">
 <meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#FFFFFF">
@@ -172,7 +183,7 @@ def page(path, title, description, main, full, shelf, image=None, ld=None, more=
 </main>
 <footer><div class="wrap">
   <span>© {datetime.date.today().year} True Color · This site sets no cookies and runs no trackers.</span>
-  <nav aria-label="Site">{nav}<a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
+  <nav aria-label="Site">{nav}<a href="/feed.xml">RSS</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
 </div></footer>
 <script>document.querySelectorAll('.ba').forEach(function(b){{b.querySelector('input').addEventListener('input',function(){{b.style.setProperty('--x',this.value+'%')}})}})</script>
 </body>
@@ -212,7 +223,7 @@ for p in posts:
           "mainEntityOfPage": SITE + p["path"], "image": SITE + (p.get("image") or "/assets/og.png")}
     hero = f'<figure class="hero">{img(p["image"], p["alt"], " fetchpriority=high")}</figure>' if p.get("image") else ""
     store = (f'<aside class="store"><img src="/assets/icon-400.webp" alt="" width="64" height="64"><div><b>True Color</b><span>Layer photo editor for iPhone and iPad</span></div>'
-             f'<a href="{STORE}">Get the app</a></aside>') if p["shelf"] != "tech-notes" else ""
+             f'<a href="{STORE}">Get the app</a></aside>')
     rest = f'<section class="more wrap"><h2>More from {SHELVES[p["shelf"]][0]}</h2><div class="shelf">{"".join(map(card, others))}</div></section>' if others else ""
     banner = f'<meta name="apple-itunes-app" content="app-id=6792055821{", app-argument=" + SITE + e(p["open"]) if p.get("open") else ""}">\n'
     write(p["path"].strip("/") + "/index.html", page(p["path"], p["title"], p["description"],
