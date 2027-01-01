@@ -17,6 +17,9 @@ CNAME           — власний домен для GitHub Pages (gettruecolor.
 404.html        — «сторінки немає»; посилання /app/… без застосунку веде в App Store
 .well-known/apple-app-site-association — привʼязка gettruecolor.com/app/… до застосунку (universal links)
 .nojekyll       — без Jekyll, інакше GitHub Pages не віддає .well-known
+posts/          — дописи: guides, tech-notes, news (один файл .md на допис)
+tools/posts.py  — збирає з них сторінки, стрічку feed.xml і карту sitemap.xml
+robots.txt      — каже пошуковикам, де карта
 ```
 
 Збірка не потрібна — сайт деплоїться як є.
